@@ -1,0 +1,17 @@
+** Stainless steel PH13-8Mo (Chaboche)
+** Model: Combined hardening (Chaboche) for cyclic loading
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Li R, Li W, Wei W et al. Fatigue Life Assessment of High-Strength Stainless Steels via
+**   Small Punch Testing. Materials 2026, 19, 2365
+** DOI: https://doi.org/10.3390/ma19112365
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Stainless_steel_PH13_8Mo
+*Elastic
+ 2e+11, 0.3
+*Plastic, hardening=COMBINED, data type=PARAMETERS, number backstresses=3
+ 1.1743e+09, 3.55e+11, 9100., 4.2e+10, 597., 3e+09, 3.5
+*Cyclic Hardening, parameters
+ 1.1743e+09, 4.5e+07, 13.2

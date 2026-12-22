@@ -1,0 +1,37 @@
+{
+ "id": "rubber-epdm-ogden",
+ "name": "EPDM, unaged (Ogden N=1)",
+ "abaqus_name": "EPDM_unaged",
+ "category": "Rubber",
+ "model": "Hyperelastic Ogden, N = 1",
+ "tags": [
+  "elastomer",
+  "seal",
+  "ageing"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_ogden_1",
+   "table": [
+    [
+     2633582.0,
+     -6.26,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Xie Z, Huang X, Zhang K et al. Thermo-Oxidative Aging Effects on Hyperelastic Behavior of EPDM Rubber: A Constitutive Modeling Approach. Materials 2025, 18, 2236",
+  "doi": "10.3390/ma18102236",
+  "where": "Section 4, unaged EPDM: mu = -0.8414 MPa, alpha = -6.26",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source uses W = sum of mu_p/alpha_p (...). Abaqus uses 2 mu_i/alpha_i^2 (...), so mu_i = mu_p x alpha_p / 2 is stored.",
+  "Fitted to uniaxial tension only.",
+  "Abaqus 2024 reports this material as unstable in biaxial tension above a nominal strain of 5.88 (588 %). It is stable in theory, so this is probably a rounding effect.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

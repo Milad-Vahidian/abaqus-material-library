@@ -1,0 +1,103 @@
+{
+ "id": "steel-304-jc",
+ "name": "Stainless steel 304 (Johnson-Cook)",
+ "abaqus_name": "Stainless_steel_304",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "AISI 304",
+  "1.4301",
+  "SUS304",
+  "austenitic"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7900.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     200000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     310000000.0,
+     1000000000.0,
+     0.65,
+     1.0,
+     1673.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.0515,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.53,
+     0.5,
+     6.8,
+     -0.015,
+     0.002,
+     1673.0,
+     293.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     440.0
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.72e-05
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Karantza KD, Papaefthymiou SA, Vaxevanidis NM et al. Numerical Investigation of the Damage Effect on the Evolution of Adiabatic Shear Banding and Its Transition to Fracture during High-Speed Blanking of 304 Stainless Steel Sheets. Materials 2024, 17, 1471",
+  "doi": "10.3390/ma17071471",
+  "where": "Table 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

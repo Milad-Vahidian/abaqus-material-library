@@ -1,0 +1,15 @@
+** Neoprene (Mooney-Rivlin)
+** Model: Hyperelastic Mooney-Rivlin
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: De la Cruz Sanchez BA, Roberge JP. A hybrid elastic-hyperelastic approach for simulating
+**   soft tactile sensors. Frontiers in Robotics and AI 2025, 12, 1639524
+** DOI: https://doi.org/10.3389/frobt.2025.1639524
+** Values from: Table 1
+** Source license: CC BY
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Neoprene
+*Hyperelastic, mooney-rivlin
+ 25.90374, 0.319083, 0.

@@ -1,0 +1,78 @@
+{
+ "id": "polymer-pa12-printed",
+ "name": "Nylon PA12, 3D printed (true stress-strain curve)",
+ "abaqus_name": "Nylon_PA12_3D_printed",
+ "category": "Polymers",
+ "model": "Elastic-plastic, isotropic hardening",
+ "tags": [
+  "polyamide 12",
+  "SLS",
+  "multi jet fusion",
+  "additive manufacturing"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1150.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     1710000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_isotropic",
+   "table": [
+    [
+     15000000.0,
+     0.0
+    ],
+    [
+     20500000.0,
+     0.001
+    ],
+    [
+     23900000.0,
+     0.002
+    ],
+    [
+     25900000.0,
+     0.003
+    ],
+    [
+     27500000.0,
+     0.004
+    ],
+    [
+     28700000.0,
+     0.005
+    ],
+    [
+     29800000.0,
+     0.006
+    ],
+    [
+     30400000.0,
+     0.018
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Han J, Ma X, Yang R et al. Compressive Properties of Composite Sandwich Structure with Fractal Tree-Inspired Lattice Core. Materials 2025, 18, 606",
+  "doi": "10.3390/ma18030606",
+  "where": "Table 2 and Section 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The curve ends at 1.8 % plastic strain. Abaqus keeps the last stress for larger strains."
+ ]
+}

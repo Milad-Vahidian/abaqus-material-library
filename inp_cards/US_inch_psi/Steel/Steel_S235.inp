@@ -1,0 +1,28 @@
+** Structural steel S235 (true stress-strain curve)
+** Model: Elastic-plastic, isotropic hardening
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Yun X, Gardner L. Stress-strain curves for hot-rolled steels. Journal of Constructional
+**   Steel Research 2017, 133, 36-46; strengths from EN 1993-1-1:2005, Table 3.1 (EN 10025-2)
+** DOI: https://doi.org/10.1016/j.jcsr.2017.01.024
+** Values from: Calculated by tools/formula_materials.py from fy = 235 MPa and fu = 360 MPa
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Nominal strengths for a thickness up to 40 mm. Real steel is usually stronger, so use your
+**   own test data if you have it.
+** Note: The curve is already converted to true stress and logarithmic plastic strain, and it ends
+**   at the ultimate strength (necking).
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_S235
+*Density
+ 0.0007345445
+*Elastic
+ 3.045792e+07, 0.3
+*Plastic
+ 34121.58, 0.
+ 34594.4, 0.013753
+ 48291.77, 0.059823
+ 51806.03, 0.09323
+ 55445.03, 0.12555
+ 59205.85, 0.15684
+ 63091.42, 0.18717
+*Expansion
+ 1.2e-05

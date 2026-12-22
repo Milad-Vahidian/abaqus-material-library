@@ -1,0 +1,87 @@
+{
+ "id": "copper-jc",
+ "name": "Copper (Johnson-Cook)",
+ "abaqus_name": "Copper",
+ "category": "Other metals",
+ "model": "Johnson-Cook plasticity",
+ "tags": [
+  "Cu",
+  "OFHC",
+  "cold spray",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     8960.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     124000000000.0,
+     0.34
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     90000000.0,
+     292000000.0,
+     0.31,
+     1.09,
+     1356.15,
+     298.15
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.025,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "conductivity",
+   "table": [
+    [
+     386.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     383.0
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Heydari Astaraee A, Colombo C, Bagherifard S. Insights on metallic particle bonding to thermoplastic polymeric substrates during cold spray. Scientific Reports 2022, 12, 18123",
+  "doi": "10.1038/s41598-022-22200-5",
+  "where": "Table 2, column Copper",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source prints the modulus as 124 MPa. 124 GPa is stored, the value for copper."
+ ]
+}

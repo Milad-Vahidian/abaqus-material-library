@@ -1,0 +1,86 @@
+{
+ "id": "brass-jc",
+ "name": "Brass (Johnson-Cook)",
+ "abaqus_name": "Brass",
+ "category": "Other metals",
+ "model": "Johnson-Cook plasticity",
+ "tags": [
+  "jacket",
+  "ballistic",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     8520.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     115000000000.0,
+     0.31
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     111690000.0,
+     504690000.0,
+     0.42,
+     1.68,
+     1189.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.0085,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     385.0
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.9e-05
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Scazzosi R, Giglio M, Manes A et al. Experimental and Numerical Investigation on the Perforation Resistance of Double-Layered Metal Shield under High-Velocity Impact of Armor-Piercing Projectiles. Materials 2021, 14, 626",
+  "doi": "10.3390/ma14030626",
+  "where": "Table 4, column Brass (Jacket)",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The table does not list the room temperature. 293 K is assumed."
+ ]
+}

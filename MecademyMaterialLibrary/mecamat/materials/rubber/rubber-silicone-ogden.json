@@ -1,0 +1,42 @@
+{
+ "id": "rubber-silicone-ogden",
+ "name": "Silicone rubber (Ogden N=3)",
+ "abaqus_name": "Silicone_rubber",
+ "category": "Rubber",
+ "model": "Hyperelastic Ogden, N = 3",
+ "tags": [
+  "elastomer",
+  "silicone",
+  "biaxial"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_ogden_3",
+   "table": [
+    [
+     2853.66,
+     9.56,
+     426250.0,
+     1.1,
+     66700.0,
+     -1.84,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Yamashita Y, Uematsu H, Tanoue S et al. Calculation of Strain Energy Density Function Using Ogden Model and Mooney–Rivlin Model Based on Biaxial Elongation Experiments of Silicone Rubber. Polymers 2023, 15, 2266",
+  "doi": "10.3390/polym15102266",
+  "where": "Table 1, row Same sheet",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source uses W = sum of mu_p/alpha_p (...). Abaqus uses 2 mu_i/alpha_i^2 (...), so mu_i = mu_p x alpha_p / 2 is stored.",
+  "Fitted to biaxial elongation tests.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

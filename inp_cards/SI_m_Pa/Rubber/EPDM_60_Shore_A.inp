@@ -1,0 +1,16 @@
+** EPDM 60 Shore A (Yeoh)
+** Model: Hyperelastic Yeoh
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Park H, Kim H, Colom X. An Automated Sequential Computational Screening Workflow for
+**   Hydrogen Diffusion, Structural Response, and Fatigue Analysis of EPDM O-Rings Under
+**   High-Pressure Hydrogen Exposure. Polymers 2026, 18, 2115
+** DOI: https://doi.org/10.3390/polym18172115
+** Values from: Table 1, column EPDM 60A
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: The bulk modulus is high for Abaqus/Explicit, which suggests a bulk to shear modulus ratio
+**   of at most 100. Expect a warning and small time increments there.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=EPDM_60_Shore_A
+*Hyperelastic, yeoh
+ 664293., -55174., 21166., 5e-10, 0., 0.

@@ -1,0 +1,20 @@
+** Carbon/epoxy UD ply, E1 = 140 GPa (Hashin)
+** Model: Orthotropic lamina with Hashin damage initiation
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Li J, Jin A, Ruan W et al. Influence of Interface Inclination Angle and Connection Method
+**   on the Failure Mechanisms of CFRP Joints. Polymers 2026, 18, 344
+** DOI: https://doi.org/10.3390/polym18030344
+** Values from: Table 1
+** Source license: CC BY 4.0
+** Note: The source gives fracture energies only for the delamination modes. Add Damage Evolution,
+**   otherwise the stiffness does not drop after initiation.
+** Note: Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material
+**   orientation. Direction 1 is the fiber.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Carbon_epoxy_UD_ply_E1_140_GPa
+*Density
+ 1.76e-06
+*Elastic, type=LAMINA
+ 140., 8.4, 0.3, 4.5, 4.5, 3.5
+*Damage Initiation, criterion=HASHIN
+ 2.2, 1.25, 0.042, 0.175, 0.121, 0.088

@@ -1,0 +1,41 @@
+** Titanium Ti-6Al-4V (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Saleem W, Salah B, Velay X et al. Numerical Modeling and Analysis of Ti6Al4V Alloy Chip
+**   for Biomedical Applications. Materials 2020, 13, 5236
+** DOI: https://doi.org/10.3390/ma13225236
+** Values from: Tables 1 and 2
+** Source license: CC BY 4.0
+** Note: The source does not state the reference strain rate. 1 1/s is assumed.
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Titanium_Ti_6Al_4V
+*Density
+ 4.43e-09
+*Elastic
+ 110000., 0.33
+*Plastic, hardening=JOHNSON COOK
+ 1098., 1092., 0.93, 1.1, 1630., 25.
+*Rate Dependent, type=JOHNSON COOK
+ 0.014, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ -0.09, 0.25, 0.5, 0.014, 3.87, 1630., 25., 1.
+*Expansion
+ 9e-06
+*Conductivity
+ 7., 20.
+ 12.6, 500.
+ 22.7, 995.
+ 19.3, 1100.
+ 21., 1200.
+ 25.8, 1600.
+*Specific Heat
+ 5.46e+08, 20.
+ 6.51e+08, 500.
+ 7.53e+08, 995.
+ 6.41e+08, 1100.
+ 6.6e+08, 1200.
+ 7.32e+08, 1600.

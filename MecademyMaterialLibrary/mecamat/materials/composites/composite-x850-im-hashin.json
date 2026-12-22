@@ -1,0 +1,53 @@
+{
+ "id": "composite-x850-im-hashin",
+ "name": "Carbon/epoxy X850/IM+ UD ply (Hashin)",
+ "abaqus_name": "Carbon_epoxy_X850_IM_UD_ply",
+ "category": "Composites",
+ "model": "Orthotropic lamina with Hashin damage initiation",
+ "tags": [
+  "CFRP",
+  "carbon fiber",
+  "laminate",
+  "aerospace",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_lamina",
+   "table": [
+    [
+     164000000000.0,
+     9800000000.0,
+     0.33,
+     4400000000.0,
+     4400000000.0,
+     3100000000.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_hashin",
+   "table": [
+    [
+     3086000000.0,
+     1492000000.0,
+     73000000.0,
+     275000000.0,
+     96000000.0,
+     105000000.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Xu W, Liu L, Xu W et al. Experiments and Finite Element Simulations of Composite Laminates Following Low Velocity On-Edge Impact Damage. Polymers 2022, 14, 1744",
+  "doi": "10.3390/polym14091744",
+  "where": "Table 1",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no fracture energies. Add Damage Evolution, otherwise the stiffness does not drop after initiation.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material orientation. Direction 1 is the fiber."
+ ]
+}

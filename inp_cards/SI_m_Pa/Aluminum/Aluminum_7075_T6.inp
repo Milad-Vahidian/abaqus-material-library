@@ -1,0 +1,28 @@
+** Aluminum 7075-T6 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Al-Rifaie H, Sumelka W. The Development of a New Shock Absorbing Uniaxial Graded Auxetic
+**   Damper (UGAD). Materials 2019, 12, 2573
+** DOI: https://doi.org/10.3390/ma12162573
+** Values from: Table 3, column AL7075-T6
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Aluminum_7075_T6
+*Density
+ 2810.
+*Elastic
+ 7.17e+10, 0.33
+*Plastic, hardening=JOHNSON COOK
+ 5.46e+08, 6.78e+08, 0.71, 1.56, 476.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.024, 0.0001
+*Damage Initiation, criterion=JOHNSON COOK
+ -0.068, 0.451, 0.952, -0.036, 0.697, 476.85, 19.85, 0.0001
+*Specific Heat
+ 960.
+*Inelastic Heat Fraction
+ 0.9

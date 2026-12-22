@@ -1,0 +1,65 @@
+{
+ "id": "tungsten-alloy-jc",
+ "name": "Tungsten alloy (Johnson-Cook)",
+ "abaqus_name": "Tungsten_alloy",
+ "category": "Other metals",
+ "model": "Johnson-Cook plasticity",
+ "tags": [
+  "heavy alloy",
+  "projectile",
+  "penetrator",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     17300.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     310000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     1506000000.0,
+     177000000.0,
+     0.12,
+     1.1,
+     1752.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.016,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Wang Y, Yuan M, Zhou P et al. Effects of TC4 Thickness on the Penetration Resistance Behavior of Ti-Al_3Ti Metal–Intermetallic Laminated Composites. Materials 2025, 18, 1846",
+  "doi": "10.3390/ma18081846",
+  "where": "Table 3, column W",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source does not state the reference strain rate. 1 1/s is assumed.",
+  "The source does not state the room temperature. 293 K is assumed.",
+  "The source prints the unit of A and B as GPa. The values are MPa."
+ ]
+}

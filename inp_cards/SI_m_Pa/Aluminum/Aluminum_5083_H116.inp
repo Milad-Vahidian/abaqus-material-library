@@ -1,0 +1,26 @@
+** Aluminum 5083-H116 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Lanzetta M, Gharibi A, Picchi Scardaoni M et al. FEM and Analytical Modeling of the
+**   Incipient Chip Formation for the Generation of Micro-Features. Materials 2021, 14, 3789
+** DOI: https://doi.org/10.3390/ma14143789
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Aluminum_5083_H116
+*Density
+ 2700.
+*Elastic
+ 7e+10, 0.33
+*Plastic, hardening=JOHNSON COOK
+ 1.67e+08, 5.96e+08, 0.551, 0.859, 670., 20.
+*Rate Dependent, type=JOHNSON COOK
+ 0.001, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.0261, 0.263, 0.349, 0.247, 16.8, 670., 20., 1.
+*Specific Heat
+ 910.

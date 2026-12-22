@@ -1,0 +1,58 @@
+{
+ "id": "steel-ph13-8mo-cyclic",
+ "name": "Stainless steel PH13-8Mo (Chaboche)",
+ "abaqus_name": "Stainless_steel_PH13_8Mo",
+ "category": "Steel",
+ "model": "Combined hardening (Chaboche) for cyclic loading",
+ "tags": [
+  "cyclic",
+  "fatigue",
+  "kinematic hardening",
+  "chaboche",
+  "precipitation hardening"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     200000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_combined_3",
+   "table": [
+    [
+     1174300000.0,
+     355000000000.0,
+     9100.0,
+     42000000000.0,
+     597.0,
+     3000000000.0,
+     3.5
+    ]
+   ]
+  },
+  {
+   "type": "cyclic_hardening",
+   "table": [
+    [
+     1174300000.0,
+     45000000.0,
+     13.2
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Li R, Li W, Wei W et al. Fatigue Life Assessment of High-Strength Stainless Steels via Small Punch Testing. Materials 2026, 19, 2365",
+  "doi": "10.3390/ma19112365",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses."
+ ]
+}

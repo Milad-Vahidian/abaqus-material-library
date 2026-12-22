@@ -1,0 +1,105 @@
+{
+ "id": "rubber-nr-filled-yeoh",
+ "name": "Filled natural rubber, 283 to 393 K (Yeoh)",
+ "abaqus_name": "Filled_natural_rubber_283_to_393_K",
+ "category": "Rubber",
+ "model": "Hyperelastic Yeoh, temperature-dependent",
+ "tags": [
+  "natural rubber",
+  "NR",
+  "carbon black",
+  "elastomer",
+  "tire",
+  "temperature"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_yeoh",
+   "table": [
+    [
+     517920.0,
+     -33490.0,
+     14890.0,
+     0.0,
+     0.0,
+     0.0,
+     283.0
+    ],
+    [
+     455900.0,
+     -25720.0,
+     13220.0,
+     0.0,
+     0.0,
+     0.0,
+     303.0
+    ],
+    [
+     437850.0,
+     -18740.0,
+     11340.0,
+     0.0,
+     0.0,
+     0.0,
+     323.0
+    ],
+    [
+     439150.0,
+     -8370.0,
+     7320.0,
+     0.0,
+     0.0,
+     0.0,
+     343.0
+    ],
+    [
+     392750.0,
+     1050.0,
+     4460.0,
+     0.0,
+     0.0,
+     0.0,
+     363.0
+    ],
+    [
+     420840.0,
+     879.0,
+     4610.0,
+     0.0,
+     0.0,
+     0.0,
+     373.0
+    ],
+    [
+     444780.0,
+     10880.0,
+     2640.0,
+     0.0,
+     0.0,
+     0.0,
+     383.0
+    ],
+    [
+     403720.0,
+     15600.0,
+     2140.0,
+     0.0,
+     0.0,
+     0.0,
+     393.0
+    ]
+   ],
+   "temperature_dependent": true
+  }
+ ],
+ "source": {
+  "citation": "Fu X, Wang Z, Ma L et al. Ability of Constitutive Models to Characterize the Temperature Dependence of Rubber Hyperelasticity and to Predict the Stress-Strain Behavior of Filled Rubber under Different Defor Mation States. Polymers 2021, 13, 369",
+  "doi": "10.3390/polym13030369",
+  "where": "Table 3, column NR-1",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

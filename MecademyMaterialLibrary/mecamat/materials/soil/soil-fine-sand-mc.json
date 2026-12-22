@@ -1,0 +1,58 @@
+{
+ "id": "soil-fine-sand-mc",
+ "name": "Fine sand (Mohr-Coulomb)",
+ "abaqus_name": "Fine_sand",
+ "category": "Soil and rock",
+ "model": "Elastic, Mohr-Coulomb plasticity",
+ "tags": [
+  "soil",
+  "geotechnical",
+  "sand"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     2000.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     30000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "mohr_coulomb",
+   "table": [
+    [
+     35.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "type": "mohr_coulomb_hardening",
+   "table": [
+    [
+     10000.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Xu L, Cheng X, Huang R et al. Local buckling behavior of buried pipeline under seismic oblique-reverse fault displacement. Scientific Reports 2022, 12, 20128",
+  "doi": "10.1038/s41598-022-24728-y",
+  "where": "Table 1, fine sand",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "With different friction and dilation angles use the unsymmetric solver in Abaqus/Standard (*Step, unsymm=YES)."
+ ]
+}

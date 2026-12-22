@@ -1,0 +1,79 @@
+{
+ "id": "polymer-peek-jc",
+ "name": "PEEK (Johnson-Cook)",
+ "abaqus_name": "PEEK",
+ "category": "Polymers",
+ "model": "Johnson-Cook plasticity",
+ "tags": [
+  "polyether ether ketone",
+  "thermoplastic",
+  "implant"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1300.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     3500000000.0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     132000000.0,
+     10000000.0,
+     1.2,
+     0.634,
+     614.15,
+     296.15
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.029,
+     0.001
+    ]
+   ]
+  },
+  {
+   "type": "conductivity",
+   "table": [
+    [
+     0.25
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Heydari Astaraee A, Colombo C, Bagherifard S. Insights on metallic particle bonding to thermoplastic polymeric substrates during cold spray. Scientific Reports 2022, 12, 18123",
+  "doi": "10.1038/s41598-022-22200-5",
+  "where": "Table 2, column PEEK (original), strain rate below 100 1/s",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "Valid for strain rates below 100 1/s. For faster loading the source uses C = 0.0834 with a reference rate of 1 1/s.",
+  "The specific heat depends on temperature in the source text and is not included."
+ ]
+}

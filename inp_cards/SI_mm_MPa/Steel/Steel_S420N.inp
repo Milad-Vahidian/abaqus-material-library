@@ -1,0 +1,28 @@
+** Structural steel S420N (true stress-strain curve)
+** Model: Elastic-plastic, isotropic hardening
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Yun X, Gardner L. Stress-strain curves for hot-rolled steels. Journal of Constructional
+**   Steel Research 2017, 133, 36-46; strengths from EN 1993-1-1:2005, Table 3.1 (EN 10025-3)
+** DOI: https://doi.org/10.1016/j.jcsr.2017.01.024
+** Values from: Calculated by tools/formula_materials.py from fy = 420 MPa and fu = 520 MPa
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Nominal strengths for a thickness up to 40 mm. Real steel is usually stronger, so use your
+**   own test data if you have it.
+** Note: The curve is already converted to true stress and logarithmic plastic strain, and it ends
+**   at the ultimate strength (necking).
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_S420N
+*Density
+ 7.85e-09
+*Elastic
+ 210000., 0.3
+*Plastic
+ 420.84, 0.
+ 430.82, 0.023391
+ 505.74, 0.04464
+ 523.84, 0.060458
+ 542.24, 0.076025
+ 560.96, 0.091349
+ 580., 0.10644
+*Expansion
+ 1.2e-05

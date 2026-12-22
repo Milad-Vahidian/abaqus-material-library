@@ -1,0 +1,21 @@
+** Carbon/epoxy T300/5208 UD ply (Hashin)
+** Model: Orthotropic lamina with Hashin damage
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Gok O, Tugrul Seyhan A. Effect of Curvature Height on the Low-Velocity Impact Behaviour
+**   of Unidirectional T300/5208 CFRP Laminated Shell Panels: A Comparative Numerical Parametric
+**   Analysis of Intralaminar + Interlaminar and Intralaminar-Only Models. Polymers 2026, 18, 1290
+** DOI: https://doi.org/10.3390/polym18111290
+** Values from: Table 2
+** Source license: CC BY 4.0
+** Note: Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material
+**   orientation. Direction 1 is the fiber.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Carbon_epoxy_T300_5208_UD_ply
+*Density
+ 1.54e-09
+*Elastic, type=LAMINA
+ 181000., 10300., 0.28, 7170., 7170., 3678.
+*Damage Initiation, criterion=HASHIN
+ 1500., 1500., 40., 246., 68., 68.
+*Damage Evolution, type=ENERGY
+ 91.6, 79.9, 0.22, 1.1

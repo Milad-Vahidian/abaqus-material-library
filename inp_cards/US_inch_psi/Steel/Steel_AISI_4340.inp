@@ -1,0 +1,31 @@
+** Steel AISI 4340 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Karantza KD, Manolakos DE. Numerical Study on the Development of Adiabatic Shear Bands
+**   During High Strain-Rate Compression of AISI 1045 Steel: A Comparative Analysis Between
+**   Plane-Strain and Axisymmetric Problems. Materials 2024, 17, 5286
+** DOI: https://doi.org/10.3390/ma17215286
+** Values from: Table 2
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_AISI_4340
+*Density
+ 0.000732673
+*Elastic
+ 2.973274e+07, 0.3
+*Plastic, hardening=JOHNSON COOK
+ 114869.9, 73969.25, 0.26, 1.03, 1519.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.013, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.05, 3.44, 2.12, 0.002, 0.61, 1519.85, 19.85, 1.
+*Specific Heat
+ 739351.5
+*Expansion
+ 1.1e-05
+*Inelastic Heat Fraction
+ 0.9

@@ -1,0 +1,39 @@
+{
+ "id": "rubber-nr-sbr-bumper-yeoh",
+ "name": "NR/SBR rubber bumper, 77 Shore A (Yeoh)",
+ "abaqus_name": "NR_SBR_rubber_bumper_77_Shore_A",
+ "category": "Rubber",
+ "model": "Hyperelastic Yeoh",
+ "tags": [
+  "natural rubber",
+  "SBR",
+  "elastomer",
+  "compression"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_yeoh",
+   "table": [
+    [
+     1611680.0,
+     462060.0,
+     458990.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Huri D, Zhang Y. Prediction Accuracy of Hyperelastic Material Models for Rubber Bumper under Compressive Load. Polymers 2024, 16, 2534",
+  "doi": "10.3390/polym16172534",
+  "where": "Table 4, Yeoh 3rd order",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "Fitted to compression tests.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

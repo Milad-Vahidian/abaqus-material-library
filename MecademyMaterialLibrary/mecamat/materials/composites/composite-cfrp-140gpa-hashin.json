@@ -1,0 +1,59 @@
+{
+ "id": "composite-cfrp-140gpa-hashin",
+ "name": "Carbon/epoxy UD ply, E1 = 140 GPa (Hashin)",
+ "abaqus_name": "Carbon_epoxy_UD_ply_E1_140_GPa",
+ "category": "Composites",
+ "model": "Orthotropic lamina with Hashin damage initiation",
+ "tags": [
+  "CFRP",
+  "carbon fiber",
+  "laminate",
+  "bonded joint"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1760.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_lamina",
+   "table": [
+    [
+     140000000000.0,
+     8400000000.0,
+     0.3,
+     4500000000.0,
+     4500000000.0,
+     3500000000.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_hashin",
+   "table": [
+    [
+     2200000000.0,
+     1250000000.0,
+     42000000.0,
+     175000000.0,
+     121000000.0,
+     88000000.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Li J, Jin A, Ruan W et al. Influence of Interface Inclination Angle and Connection Method on the Failure Mechanisms of CFRP Joints. Polymers 2026, 18, 344",
+  "doi": "10.3390/polym18030344",
+  "where": "Table 1",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives fracture energies only for the delamination modes. Add Damage Evolution, otherwise the stiffness does not drop after initiation.",
+  "Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material orientation. Direction 1 is the fiber."
+ ]
+}

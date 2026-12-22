@@ -1,0 +1,17 @@
+** Dragon Skin 10 silicone (Mooney-Rivlin)
+** Model: Hyperelastic Mooney-Rivlin
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Jen N, Bessa GM, Nicolson K et al. Elastomeric tubes with self-regulated distension.
+**   iScience 2022, 25, 104369
+** DOI: https://doi.org/10.1016/j.isci.2022.104369
+** Values from: Table of material coefficients, Dragon Skin 10 SLOW
+** Source license: CC BY 4.0
+** Note: Fitted after loading cycles up to 200 % strain, so the first-loading stiffness (Mullins
+**   effect) is not included.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Dragon_Skin_10_silicone
+*Hyperelastic, mooney-rivlin
+ 3.5e-05, 3e-06, 0.

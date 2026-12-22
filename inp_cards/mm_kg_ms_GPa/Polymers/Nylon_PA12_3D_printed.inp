@@ -1,0 +1,24 @@
+** Nylon PA12, 3D printed (true stress-strain curve)
+** Model: Elastic-plastic, isotropic hardening
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Han J, Ma X, Yang R et al. Compressive Properties of Composite Sandwich Structure with
+**   Fractal Tree-Inspired Lattice Core. Materials 2025, 18, 606
+** DOI: https://doi.org/10.3390/ma18030606
+** Values from: Table 2 and Section 2
+** Source license: CC BY 4.0
+** Note: The curve ends at 1.8 % plastic strain. Abaqus keeps the last stress for larger strains.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Nylon_PA12_3D_printed
+*Density
+ 1.15e-06
+*Elastic
+ 1.71, 0.3
+*Plastic
+ 0.015, 0.
+ 0.0205, 0.001
+ 0.0239, 0.002
+ 0.0259, 0.003
+ 0.0275, 0.004
+ 0.0287, 0.005
+ 0.0298, 0.006
+ 0.0304, 0.018

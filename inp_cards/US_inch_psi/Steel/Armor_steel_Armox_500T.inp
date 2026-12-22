@@ -1,0 +1,30 @@
+** Armor steel Armox 500T (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Zochowski P, Bajkowski M, Grygoruk R et al. Comparison of Numerical Simulation Techniques
+**   of Ballistic Ceramics under Projectile Impact Conditions. Materials 2021, 15, 18
+** DOI: https://doi.org/10.3390/ma15010018
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: The source does not state the reference strain rate. 1 1/s is assumed.
+** Note: The source does not state the room temperature. 293 K is assumed.
+** Note: The source prints a specific heat of 4770 J/(kg K). It is a decimal error for steel, so 477
+**   is stored.
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Armor_steel_Armox_500T
+*Density
+ 0.0007345445
+*Elastic
+ 3.045792e+07, 0.33
+*Plastic, hardening=JOHNSON COOK
+ 229159.6, 109648.5, 0.199, 0.81, 1526.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.005, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.068, 5.32, 2.55, 0.016, 1.1, 1526.85, 19.85, 1.
+*Specific Heat
+ 739351.5

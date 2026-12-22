@@ -1,0 +1,60 @@
+{
+ "id": "rubber-nbr-mooney-rivlin",
+ "name": "NBR with thermal data (Mooney-Rivlin)",
+ "abaqus_name": "NBR_with_thermal_data",
+ "category": "Rubber",
+ "model": "Hyperelastic Mooney-Rivlin",
+ "tags": [
+  "nitrile rubber",
+  "elastomer",
+  "seal",
+  "O-ring",
+  "thermal"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1200.0
+    ]
+   ]
+  },
+  {
+   "type": "hyperelastic_mooney_rivlin",
+   "table": [
+    [
+     850000.0,
+     210000.0,
+     2e-09
+    ]
+   ]
+  },
+  {
+   "type": "conductivity",
+   "table": [
+    [
+     0.25
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     1700.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Chen J, Peng Q, Liu H et al. Mechanical Properties Evolution and Aging Mechanism of NBR Sealing Materials Under Multiple Environmental Factors in Ultra-High Voltage Converter Station. Polymers 2026, 18, 2851",
+  "doi": "10.3390/polym18222851",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "D1 = 2/K with the bulk modulus K = 1000 MPa of the source.",
+  "The bulk modulus is high for Abaqus/Explicit, which suggests a bulk to shear modulus ratio of at most 100. Expect a warning and small time increments there."
+ ]
+}

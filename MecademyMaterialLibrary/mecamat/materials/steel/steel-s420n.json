@@ -1,0 +1,83 @@
+{
+ "id": "steel-s420n",
+ "name": "Structural steel S420N (true stress-strain curve)",
+ "abaqus_name": "Steel_S420N",
+ "category": "Steel",
+ "model": "Elastic-plastic, isotropic hardening",
+ "tags": [
+  "structural steel",
+  "eurocode 3",
+  "hot-rolled",
+  "S420N"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7850.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     210000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_isotropic",
+   "table": [
+    [
+     420840000.0,
+     0.0
+    ],
+    [
+     430820000.0,
+     0.023391
+    ],
+    [
+     505740000.0,
+     0.04464
+    ],
+    [
+     523840000.0,
+     0.060458
+    ],
+    [
+     542240000.0,
+     0.076025
+    ],
+    [
+     560960000.0,
+     0.091349
+    ],
+    [
+     580000000.0,
+     0.10644
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.2e-05
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Yun X, Gardner L. Stress-strain curves for hot-rolled steels. Journal of Constructional Steel Research 2017, 133, 36-46; strengths from EN 1993-1-1:2005, Table 3.1 (EN 10025-3)",
+  "doi": "10.1016/j.jcsr.2017.01.024",
+  "where": "Calculated by tools/formula_materials.py from fy = 420 MPa and fu = 520 MPa",
+  "license": "Published formula (facts and numbers, no license needed)"
+ },
+ "notes": [
+  "Nominal strengths for a thickness up to 40 mm. Real steel is usually stronger, so use your own test data if you have it.",
+  "The curve is already converted to true stress and logarithmic plastic strain, and it ends at the ultimate strength (necking)."
+ ]
+}

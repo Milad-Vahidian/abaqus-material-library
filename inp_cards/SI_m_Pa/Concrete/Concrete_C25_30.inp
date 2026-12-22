@@ -1,0 +1,65 @@
+** Concrete C25/30 (concrete damaged plasticity)
+** Model: Concrete damaged plasticity (mean strength)
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: EN 1992-1-1:2004, Table 3.1 and Eq. (3.14); fib Model Code 2010, Sections 5.1.5.2 and
+**   5.1.8.2
+** Values from: Calculated by tools/formula_materials.py from fck = 25 MPa (fcm = 33 MPa)
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Mean strengths are used (fcm, fctm). They are not design values.
+** Note: The dilation angle of 30 degrees is a common starting value. Calibrate it, usually between
+**   30 and 40 degrees.
+** Note: The viscosity parameter is 0. If an Abaqus/Standard analysis does not converge, try a small
+**   value and check its effect.
+** Note: Tension softening is given against crack opening, so the results depend less on the mesh.
+**   Use elements with an aspect ratio close to one.
+** Note: Damage rule chosen for this library: dc = 1 - stress/fcm after the peak, dt = 0.9 (1 -
+**   stress/fctm).
+** Note: Tension damage is left out in metres. Abaqus computes the plastic displacement with a
+**   specimen length of one length unit, and one metre gives negative values. Use a millimetre
+**   system to get it.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Concrete_C25_30
+*Density
+ 2400.
+*Elastic
+ 3.1476e+10, 0.2
+*Concrete Damaged Plasticity
+ 30., 0.1, 1.16, 0.667, 0.
+*Concrete Compression Hardening
+ 1.32e+07, 0.
+ 1.7945e+07, 8.5572e-05
+ 2.2015e+07, 0.00015822
+ 2.5424e+07, 0.00025188
+ 2.8184e+07, 0.00036614
+ 3.0309e+07, 0.00050057
+ 3.1812e+07, 0.00065478
+ 3.2705e+07, 0.00082836
+ 3.3e+07, 0.0010209
+ 3.2417e+07, 0.0013256
+ 3.069e+07, 0.0016666
+ 2.785e+07, 0.0020429
+ 2.3927e+07, 0.0024537
+ 1.895e+07, 0.002898
+*Concrete Tension Stiffening, type=DISPLACEMENT
+ 2565000., 0.
+ 1539000., 2.6702e-05
+ 512990., 5.3404e-05
+ 384740., 0.00010681
+ 256500., 0.00016021
+ 128250., 0.00021362
+ 28215., 0.00025527
+*Concrete Compression Damage
+ 0., 0.
+ 0., 8.5572e-05
+ 0., 0.00015822
+ 0., 0.00025188
+ 0., 0.00036614
+ 0., 0.00050057
+ 0., 0.00065478
+ 0., 0.00082836
+ 0., 0.0010209
+ 0.017661, 0.0013256
+ 0.069996, 0.0016666
+ 0.15606, 0.0020429
+ 0.27494, 0.0024537
+ 0.42576, 0.002898

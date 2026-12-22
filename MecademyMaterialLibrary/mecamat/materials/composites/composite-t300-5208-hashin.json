@@ -1,0 +1,69 @@
+{
+ "id": "composite-t300-5208-hashin",
+ "name": "Carbon/epoxy T300/5208 UD ply (Hashin)",
+ "abaqus_name": "Carbon_epoxy_T300_5208_UD_ply",
+ "category": "Composites",
+ "model": "Orthotropic lamina with Hashin damage",
+ "tags": [
+  "CFRP",
+  "carbon fiber",
+  "laminate",
+  "low velocity impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1540.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_lamina",
+   "table": [
+    [
+     181000000000.0,
+     10300000000.0,
+     0.28,
+     7170000000.0,
+     7170000000.0,
+     3678000000.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_hashin",
+   "table": [
+    [
+     1500000000.0,
+     1500000000.0,
+     40000000.0,
+     246000000.0,
+     68000000.0,
+     68000000.0
+    ]
+   ]
+  },
+  {
+   "type": "evolution_hashin_energy",
+   "table": [
+    [
+     91600.0,
+     79900.0,
+     220.0,
+     1100.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Gök O, Tuğrul Seyhan A. Effect of Curvature Height on the Low-Velocity Impact Behaviour of Unidirectional T300/5208 CFRP Laminated Shell Panels: A Comparative Numerical Parametric Analysis of Intralaminar + Interlaminar and Intralaminar-Only Models. Polymers 2026, 18, 1290",
+  "doi": "10.3390/polym18111290",
+  "where": "Table 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material orientation. Direction 1 is the fiber."
+ ]
+}

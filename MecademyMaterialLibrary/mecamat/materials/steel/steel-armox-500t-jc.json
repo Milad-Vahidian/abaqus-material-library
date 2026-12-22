@@ -1,0 +1,89 @@
+{
+ "id": "steel-armox-500t-jc",
+ "name": "Armor steel Armox 500T (Johnson-Cook)",
+ "abaqus_name": "Armor_steel_Armox_500T",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "armour steel",
+  "ballistic",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7850.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     210000000000.0,
+     0.33
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     1580000000.0,
+     756000000.0,
+     0.199,
+     0.81,
+     1800.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.005,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.068,
+     5.32,
+     2.55,
+     0.016,
+     1.1,
+     1800.0,
+     293.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     477.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Zochowski P, Bajkowski M, Grygoruk R et al. Comparison of Numerical Simulation Techniques of Ballistic Ceramics under Projectile Impact Conditions. Materials 2021, 15, 18",
+  "doi": "10.3390/ma15010018",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source does not state the reference strain rate. 1 1/s is assumed.",
+  "The source does not state the room temperature. 293 K is assumed.",
+  "The source prints a specific heat of 4770 J/(kg K). It is a decimal error for steel, so 477 is stored.",
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

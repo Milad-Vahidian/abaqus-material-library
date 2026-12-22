@@ -1,0 +1,322 @@
+{
+ "id": "steel-s355-fire",
+ "name": "Structural steel S355 at elevated temperature (20 to 1100 C)",
+ "abaqus_name": "Steel_S355_Fire",
+ "category": "Steel",
+ "model": "Temperature-dependent elastic, perfectly plastic, thermal",
+ "tags": [
+  "structural steel",
+  "fire",
+  "eurocode 3",
+  "thermal",
+  "temperature",
+  "S355"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7850.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "temperature_dependent": true,
+   "table": [
+    [
+     210000000000.0,
+     0.3,
+     293.15
+    ],
+    [
+     210000000000.0,
+     0.3,
+     373.15
+    ],
+    [
+     189000000000.0,
+     0.3,
+     473.15
+    ],
+    [
+     168000000000.0,
+     0.3,
+     573.15
+    ],
+    [
+     147000000000.0,
+     0.3,
+     673.15
+    ],
+    [
+     126000000000.0,
+     0.3,
+     773.15
+    ],
+    [
+     65100000000.0,
+     0.3,
+     873.15
+    ],
+    [
+     27300000000.0,
+     0.3,
+     973.15
+    ],
+    [
+     18900000000.0,
+     0.3,
+     1073.15
+    ],
+    [
+     14175000000.0,
+     0.3,
+     1173.15
+    ],
+    [
+     9450000000.0,
+     0.3,
+     1273.15
+    ],
+    [
+     4725000000.0,
+     0.3,
+     1373.15
+    ]
+   ]
+  },
+  {
+   "type": "plastic_isotropic",
+   "temperature_dependent": true,
+   "table": [
+    [
+     355000000.0,
+     0.0,
+     293.15
+    ],
+    [
+     355000000.0,
+     0.0,
+     373.15
+    ],
+    [
+     355000000.0,
+     0.0,
+     473.15
+    ],
+    [
+     355000000.0,
+     0.0,
+     573.15
+    ],
+    [
+     355000000.0,
+     0.0,
+     673.15
+    ],
+    [
+     276900000.0,
+     0.0,
+     773.15
+    ],
+    [
+     166850000.0,
+     0.0,
+     873.15
+    ],
+    [
+     81650000.0,
+     0.0,
+     973.15
+    ],
+    [
+     39050000.0,
+     0.0,
+     1073.15
+    ],
+    [
+     21300000.0,
+     0.0,
+     1173.15
+    ],
+    [
+     14200000.0,
+     0.0,
+     1273.15
+    ],
+    [
+     7100000.0,
+     0.0,
+     1373.15
+    ]
+   ]
+  },
+  {
+   "type": "conductivity",
+   "temperature_dependent": true,
+   "table": [
+    [
+     53.334,
+     293.15
+    ],
+    [
+     47.34,
+     473.15
+    ],
+    [
+     40.68,
+     673.15
+    ],
+    [
+     34.02,
+     873.15
+    ],
+    [
+     27.393,
+     1072.15
+    ],
+    [
+     27.3,
+     1073.15
+    ],
+    [
+     27.3,
+     1473.15
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "temperature_dependent": true,
+   "table": [
+    [
+     439.8,
+     293.15
+    ],
+    [
+     487.62,
+     373.15
+    ],
+    [
+     529.76,
+     473.15
+    ],
+    [
+     564.74,
+     573.15
+    ],
+    [
+     605.88,
+     673.15
+    ],
+    [
+     666.5,
+     773.15
+    ],
+    [
+     760.22,
+     873.15
+    ],
+    [
+     813.75,
+     923.15
+    ],
+    [
+     1008.2,
+     973.15
+    ],
+    [
+     1388.3,
+     993.15
+    ],
+    [
+     5000.0,
+     1008.15
+    ],
+    [
+     1482.9,
+     1023.15
+    ],
+    [
+     803.26,
+     1073.15
+    ],
+    [
+     650.0,
+     1173.15
+    ],
+    [
+     650.0,
+     1473.15
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "temperature_dependent": true,
+   "zero": 293.15,
+   "table": [
+    [
+     1.248e-05,
+     373.15
+    ],
+    [
+     1.288e-05,
+     473.15
+    ],
+    [
+     1.328e-05,
+     573.15
+    ],
+    [
+     1.368e-05,
+     673.15
+    ],
+    [
+     1.408e-05,
+     773.15
+    ],
+    [
+     1.448e-05,
+     873.15
+    ],
+    [
+     1.488e-05,
+     973.15
+    ],
+    [
+     1.5068e-05,
+     1023.15
+    ],
+    [
+     1.3095e-05,
+     1133.15
+    ],
+    [
+     1.4082e-05,
+     1273.15
+    ],
+    [
+     1.463e-05,
+     1373.15
+    ],
+    [
+     1.5085e-05,
+     1473.15
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "EN 1993-1-2:2005, Table 3.1 and Section 3.4.1",
+  "where": "Calculated by tools/formula_materials.py",
+  "license": "Published formula (facts and numbers, no license needed)"
+ },
+ "notes": [
+  "The yield stress is the effective yield strength of the Eurocode (stress at 2 % strain) without strain hardening.",
+  "Set the initial temperature with a predefined field. Without it Abaqus starts from 0 degrees.",
+  "The Poisson ratio of 0.3 is used at every temperature."
+ ]
+}

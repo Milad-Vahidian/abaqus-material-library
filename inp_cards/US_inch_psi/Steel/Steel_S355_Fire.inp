@@ -1,0 +1,78 @@
+** Structural steel S355 at elevated temperature (20 to 1100 C)
+** Model: Temperature-dependent elastic, perfectly plastic, thermal
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: EN 1993-1-2:2005, Table 3.1 and Section 3.4.1
+** Values from: Calculated by tools/formula_materials.py
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: The yield stress is the effective yield strength of the Eurocode (stress at 2 % strain)
+**   without strain hardening.
+** Note: Set the initial temperature with a predefined field. Without it Abaqus starts from 0
+**   degrees.
+** Note: The Poisson ratio of 0.3 is used at every temperature.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_S355_Fire
+*Density
+ 0.0007345445
+*Elastic
+ 3.045792e+07, 0.3, 20.
+ 3.045792e+07, 0.3, 100.
+ 2.741213e+07, 0.3, 200.
+ 2.436634e+07, 0.3, 300.
+ 2.132055e+07, 0.3, 400.
+ 1.827475e+07, 0.3, 500.
+ 9441957., 0.3, 600.
+ 3959530., 0.3, 700.
+ 2741213., 0.3, 800.
+ 2055910., 0.3, 900.
+ 1370607., 0.3, 1000.
+ 685303.3, 0.3, 1100.
+*Plastic
+ 51488.4, 0., 20.
+ 51488.4, 0., 100.
+ 51488.4, 0., 200.
+ 51488.4, 0., 300.
+ 51488.4, 0., 400.
+ 40160.95, 0., 500.
+ 24199.55, 0., 600.
+ 11842.33, 0., 700.
+ 5663.724, 0., 800.
+ 3089.304, 0., 900.
+ 2059.536, 0., 1000.
+ 1029.768, 0., 1100.
+*Conductivity
+ 11.98996, 20.
+ 10.64246, 200.
+ 9.145228, 400.
+ 7.648, 600.
+ 6.158191, 799.
+ 6.137284, 800.
+ 6.137284, 1200.
+*Specific Heat
+ 681691.4, 20.
+ 755812.5, 100.
+ 821129.6, 200.
+ 875348.8, 300.
+ 939115.9, 400.
+ 1033077., 500.
+ 1178343., 600.
+ 1261315., 650.
+ 1562713., 700.
+ 2151869., 720.
+ 7750016., 735.
+ 2298500., 750.
+ 1245055., 800.
+ 1007502., 900.
+ 1007502., 1200.
+*Expansion, zero=20.
+ 1.248e-05, 100.
+ 1.288e-05, 200.
+ 1.328e-05, 300.
+ 1.368e-05, 400.
+ 1.408e-05, 500.
+ 1.448e-05, 600.
+ 1.488e-05, 700.
+ 1.5068e-05, 750.
+ 1.3095e-05, 860.
+ 1.4082e-05, 1000.
+ 1.463e-05, 1100.
+ 1.5085e-05, 1200.

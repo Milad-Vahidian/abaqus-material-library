@@ -1,0 +1,50 @@
+{
+ "id": "wood-spruce-c24",
+ "name": "Norway spruce C24 (orthotropic elastic)",
+ "abaqus_name": "Norway_spruce_C24",
+ "category": "Wood",
+ "model": "Orthotropic elastic (engineering constants)",
+ "tags": [
+  "timber",
+  "CLT",
+  "softwood",
+  "picea abies"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     420.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_engineering_constants",
+   "table": [
+    [
+     11000000000.0,
+     700000000.0,
+     400000000.0,
+     0.05,
+     0.04,
+     0.3,
+     690000000.0,
+     600000000.0,
+     70000000.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Śliwa-Wieczorek K, La Scala A, Derkowski W et al. Longitudinal Shear in Timber–Concrete Composites with Flexible Adhesive Connections—Experimental and Numerical Investigations. Materials 2024, 17, 6055",
+  "doi": "10.3390/ma17246055",
+  "where": "Table 1; density from the text",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "Directions: 1 = longitudinal (grain), 2 = radial, 3 = tangential.",
+  "The Poisson ratios are stored as printed. They are low for the grain direction, and some authors use the opposite index order, so check them if the lateral strain matters.",
+  "Assign a material orientation. Without it the directions 1, 2 and 3 have no meaning."
+ ]
+}

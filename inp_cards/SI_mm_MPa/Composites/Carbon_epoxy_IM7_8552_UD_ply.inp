@@ -1,0 +1,20 @@
+** Carbon/epoxy IM7/8552 UD ply (Hashin)
+** Model: Orthotropic lamina with Hashin damage
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Zhang Y, Van Paepegem W, De Corte W et al. An Enhanced Progressive Damage Model for
+**   Laminated Fiber-Reinforced Composites Using the 3D Hashin Failure Criterion: A Multi-Level
+**   Analysis and Validation. Materials 2024, 17, 5176
+** DOI: https://doi.org/10.3390/ma17215176
+** Values from: Table 4
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material
+**   orientation. Direction 1 is the fiber.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Carbon_epoxy_IM7_8552_UD_ply
+*Elastic, type=LAMINA
+ 171420., 9080., 0.32, 5290., 5290., 3789.5
+*Damage Initiation, criterion=HASHIN
+ 2323.5, 1200.1, 62.3, 199.8, 92.3, 92.3
+*Damage Evolution, type=ENERGY
+ 81.5, 106.3, 0.2774, 1.31

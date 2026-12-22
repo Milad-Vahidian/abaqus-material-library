@@ -1,0 +1,22 @@
+** NBR with thermal data (Mooney-Rivlin)
+** Model: Hyperelastic Mooney-Rivlin
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Chen J, Peng Q, Liu H et al. Mechanical Properties Evolution and Aging Mechanism of NBR
+**   Sealing Materials Under Multiple Environmental Factors in Ultra-High Voltage Converter Station.
+**   Polymers 2026, 18, 2851
+** DOI: https://doi.org/10.3390/polym18222851
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: D1 = 2/K with the bulk modulus K = 1000 MPa of the source.
+** Note: The bulk modulus is high for Abaqus/Explicit, which suggests a bulk to shear modulus ratio
+**   of at most 100. Expect a warning and small time increments there.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=NBR_with_thermal_data
+*Density
+ 1.2e-09
+*Hyperelastic, mooney-rivlin
+ 0.85, 0.21, 0.002
+*Conductivity
+ 0.25
+*Specific Heat
+ 1.7e+09

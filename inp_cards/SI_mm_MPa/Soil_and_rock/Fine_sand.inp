@@ -1,0 +1,20 @@
+** Fine sand (Mohr-Coulomb)
+** Model: Elastic, Mohr-Coulomb plasticity
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Xu L, Cheng X, Huang R et al. Local buckling behavior of buried pipeline under seismic
+**   oblique-reverse fault displacement. Scientific Reports 2022, 12, 20128
+** DOI: https://doi.org/10.1038/s41598-022-24728-y
+** Values from: Table 1, fine sand
+** Source license: CC BY 4.0
+** Note: With different friction and dilation angles use the unsymmetric solver in Abaqus/Standard
+**   (*Step, unsymm=YES).
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Fine_sand
+*Density
+ 2e-09
+*Elastic
+ 30., 0.3
+*Mohr Coulomb
+ 35., 10.
+*Mohr Coulomb Hardening
+ 0.01, 0.

@@ -1,0 +1,70 @@
+** Concrete C25/30 (concrete damaged plasticity)
+** Model: Concrete damaged plasticity (mean strength)
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: EN 1992-1-1:2004, Table 3.1 and Eq. (3.14); fib Model Code 2010, Sections 5.1.5.2 and
+**   5.1.8.2
+** Values from: Calculated by tools/formula_materials.py from fck = 25 MPa (fcm = 33 MPa)
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Mean strengths are used (fcm, fctm). They are not design values.
+** Note: The dilation angle of 30 degrees is a common starting value. Calibrate it, usually between
+**   30 and 40 degrees.
+** Note: The viscosity parameter is 0. If an Abaqus/Standard analysis does not converge, try a small
+**   value and check its effect.
+** Note: Tension softening is given against crack opening, so the results depend less on the mesh.
+**   Use elements with an aspect ratio close to one.
+** Note: Damage rule chosen for this library: dc = 1 - stress/fcm after the peak, dt = 0.9 (1 -
+**   stress/fctm).
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Concrete_C25_30
+*Density
+ 0.0002245741
+*Elastic
+ 4565208., 0.2
+*Concrete Damaged Plasticity
+ 30., 0.1, 1.16, 0.667, 0.
+*Concrete Compression Hardening
+ 1914.498, 0.
+ 2602.702, 8.5572e-05
+ 3193.006, 0.00015822
+ 3687.439, 0.00025188
+ 4087.744, 0.00036614
+ 4395.949, 0.00050057
+ 4613.941, 0.00065478
+ 4743.459, 0.00082836
+ 4786.245, 0.0010209
+ 4701.688, 0.0013256
+ 4451.208, 0.0016666
+ 4039.301, 0.0020429
+ 3470.318, 0.0024537
+ 2748.465, 0.002898
+*Concrete Tension Stiffening, type=DISPLACEMENT
+ 372.0218, 0.
+ 223.2131, 0.00105126
+ 74.40291, 0.00210252
+ 55.80182, 0.004205118
+ 37.20218, 0.00630748
+ 18.60109, 0.008410236
+ 4.09224, 0.01005
+*Concrete Compression Damage
+ 0., 0.
+ 0., 8.5572e-05
+ 0., 0.00015822
+ 0., 0.00025188
+ 0., 0.00036614
+ 0., 0.00050057
+ 0., 0.00065478
+ 0., 0.00082836
+ 0., 0.0010209
+ 0.017661, 0.0013256
+ 0.069996, 0.0016666
+ 0.15606, 0.0020429
+ 0.27494, 0.0024537
+ 0.42576, 0.002898
+*Concrete Tension Damage, type=DISPLACEMENT
+ 0., 0.
+ 0.36, 0.00105126
+ 0.72, 0.00210252
+ 0.765, 0.004205118
+ 0.81, 0.00630748
+ 0.855, 0.008410236
+ 0.8901, 0.01005

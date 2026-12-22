@@ -1,0 +1,21 @@
+** Filled natural rubber, 20 to 110 C (Yeoh)
+** Model: Hyperelastic Yeoh, temperature-dependent
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Zhang J, Xue F, Wang Y et al. Strain energy-based rubber fatigue life prediction under
+**   the influence of temperature. Royal Society Open Science 2018, 5, 180951
+** DOI: https://doi.org/10.1098/rsos.180951
+** Values from: Tables 1 and 2
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Filled_natural_rubber_20_to_110_C
+*Hyperelastic, yeoh
+ 1.014, 0.03413, 0.00266, 0., 0., 0., 20.
+ 0.9098, 0.01724, 0.00498, 0., 0., 0., 35.
+ 0.8602, 0.01799, 0.00112, 0., 0., 0., 50.
+ 0.7825, -0.0096, 0.00433, 0., 0., 0., 65.
+ 0.6752, -0.00092, 0.00188, 0., 0., 0., 80.
+ 0.5106, -0.0059, 0.00223, 0., 0., 0., 95.
+ 0.4576, -0.00599, 0.00262, 0., 0., 0., 110.

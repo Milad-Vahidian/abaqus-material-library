@@ -1,0 +1,102 @@
+{
+ "id": "steel-weldox-460e-jc",
+ "name": "Steel Weldox 460E (Johnson-Cook)",
+ "abaqus_name": "Steel_Weldox_460E",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "high strength steel",
+  "blast",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7850.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     200000000000.0,
+     0.33
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     490000000.0,
+     807000000.0,
+     0.73,
+     0.94,
+     1800.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.0114,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.0705,
+     1.732,
+     0.54,
+     -0.015,
+     0.0,
+     1800.0,
+     293.0,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     452.0
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.1e-05
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Al-Rifaie H, Sumelka W. Improving the Blast Resistance of Large Steel Gates—Numerical Study. Materials 2020, 13, 2121",
+  "doi": "10.3390/ma13092121",
+  "where": "Table 1",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

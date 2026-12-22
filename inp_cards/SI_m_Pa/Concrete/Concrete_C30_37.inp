@@ -1,0 +1,65 @@
+** Concrete C30/37 (concrete damaged plasticity)
+** Model: Concrete damaged plasticity (mean strength)
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: EN 1992-1-1:2004, Table 3.1 and Eq. (3.14); fib Model Code 2010, Sections 5.1.5.2 and
+**   5.1.8.2
+** Values from: Calculated by tools/formula_materials.py from fck = 30 MPa (fcm = 38 MPa)
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Mean strengths are used (fcm, fctm). They are not design values.
+** Note: The dilation angle of 30 degrees is a common starting value. Calibrate it, usually between
+**   30 and 40 degrees.
+** Note: The viscosity parameter is 0. If an Abaqus/Standard analysis does not converge, try a small
+**   value and check its effect.
+** Note: Tension softening is given against crack opening, so the results depend less on the mesh.
+**   Use elements with an aspect ratio close to one.
+** Note: Damage rule chosen for this library: dc = 1 - stress/fcm after the peak, dt = 0.9 (1 -
+**   stress/fctm).
+** Note: Tension damage is left out in metres. Abaqus computes the plastic displacement with a
+**   specimen length of one length unit, and one metre gives negative values. Use a millimetre
+**   system to get it.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Concrete_C30_37
+*Density
+ 2400.
+*Elastic
+ 3.2837e+10, 0.2
+*Concrete Damaged Plasticity
+ 30., 0.1, 1.16, 0.667, 0.
+*Concrete Compression Hardening
+ 1.52e+07, 0.
+ 2.0478e+07, 7.9441e-05
+ 2.5078e+07, 0.00014775
+ 2.8993e+07, 0.00023694
+ 3.2213e+07, 0.00034726
+ 3.4733e+07, 0.00047894
+ 3.6542e+07, 0.00063222
+ 3.7634e+07, 0.00080737
+ 3.8e+07, 0.0010046
+ 3.7391e+07, 0.0012908
+ 3.5553e+07, 0.0016144
+ 3.2467e+07, 0.001976
+ 2.8114e+07, 0.0023762
+ 2.2475e+07, 0.0028156
+*Concrete Tension Stiffening, type=DISPLACEMENT
+ 2896500., 0.
+ 1737900., 2.4254e-05
+ 579290., 4.8508e-05
+ 434470., 9.7016e-05
+ 289650., 0.00014552
+ 144820., 0.00019403
+ 31861., 0.00023187
+*Concrete Compression Damage
+ 0., 0.
+ 0., 7.9441e-05
+ 0., 0.00014775
+ 0., 0.00023694
+ 0., 0.00034726
+ 0., 0.00047894
+ 0., 0.00063222
+ 0., 0.00080737
+ 0., 0.0010046
+ 0.016017, 0.0012908
+ 0.064389, 0.0016144
+ 0.1456, 0.001976
+ 0.26016, 0.0023762
+ 0.40856, 0.0028156

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+abaqus.rpy*
+*.rec
+mecamat_*
+abaqus_check_report.txt

@@ -1,0 +1,19 @@
+** Phenyl silicone rubber, -70 to 25 C (neo-Hooke)
+** Model: Hyperelastic neo-Hooke, temperature-dependent
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Shi H, Wu J, Chen Z et al. Sealing Performance of Phenyl-Silicone Rubber Based on
+**   Constitutive Model Under Thermo-Oxidative Aging. Polymers 2026, 18, 350
+** DOI: https://doi.org/10.3390/polym18030350
+** Values from: Table 4, 0 days of ageing, -70 to 25 C
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Phenyl_silicone_rubber_70_to_25_C
+*Hyperelastic, neo hooke
+ 1887077., 0., -70.
+ 1859570., 0., -55.
+ 1856304., 0., -25.
+ 1819484., 0., 0.
+ 1817808., 0., 25.

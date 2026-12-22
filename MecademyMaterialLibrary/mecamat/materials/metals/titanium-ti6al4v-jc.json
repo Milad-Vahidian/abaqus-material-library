@@ -1,0 +1,150 @@
+{
+ "id": "titanium-ti6al4v-jc",
+ "name": "Titanium Ti-6Al-4V (Johnson-Cook)",
+ "abaqus_name": "Titanium_Ti_6Al_4V",
+ "category": "Other metals",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "TC4",
+  "grade 5",
+  "titanium",
+  "aerospace",
+  "biomedical",
+  "machining"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     4430.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     110000000000.0,
+     0.33
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     1098000000.0,
+     1092000000.0,
+     0.93,
+     1.1,
+     1903.15,
+     298.15
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.014,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     -0.09,
+     0.25,
+     0.5,
+     0.014,
+     3.87,
+     1903.15,
+     298.15,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     9e-06
+    ]
+   ]
+  },
+  {
+   "type": "conductivity",
+   "table": [
+    [
+     7.0,
+     293.15
+    ],
+    [
+     12.6,
+     773.15
+    ],
+    [
+     22.7,
+     1268.15
+    ],
+    [
+     19.3,
+     1373.15
+    ],
+    [
+     21.0,
+     1473.15
+    ],
+    [
+     25.8,
+     1873.15
+    ]
+   ],
+   "temperature_dependent": true
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     546.0,
+     293.15
+    ],
+    [
+     651.0,
+     773.15
+    ],
+    [
+     753.0,
+     1268.15
+    ],
+    [
+     641.0,
+     1373.15
+    ],
+    [
+     660.0,
+     1473.15
+    ],
+    [
+     732.0,
+     1873.15
+    ]
+   ],
+   "temperature_dependent": true
+  }
+ ],
+ "source": {
+  "citation": "Saleem W, Salah B, Velay X et al. Numerical Modeling and Analysis of Ti6Al4V Alloy Chip for Biomedical Applications. Materials 2020, 13, 5236",
+  "doi": "10.3390/ma13225236",
+  "where": "Tables 1 and 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source does not state the reference strain rate. 1 1/s is assumed.",
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

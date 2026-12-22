@@ -1,0 +1,86 @@
+{
+ "id": "aluminum-5083-h116-jc",
+ "name": "Aluminum 5083-H116 (Johnson-Cook)",
+ "abaqus_name": "Aluminum_5083_H116",
+ "category": "Aluminum",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "AA5083",
+  "marine",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     2700.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     70000000000.0,
+     0.33
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     167000000.0,
+     596000000.0,
+     0.551,
+     0.859,
+     943.15,
+     293.15
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.001,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.0261,
+     0.263,
+     0.349,
+     0.247,
+     16.8,
+     943.15,
+     293.15,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     910.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Lanzetta M, Gharibi A, Picchi Scardaoni M et al. FEM and Analytical Modeling of the Incipient Chip Formation for the Generation of Micro-Features. Materials 2021, 14, 3789",
+  "doi": "10.3390/ma14143789",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

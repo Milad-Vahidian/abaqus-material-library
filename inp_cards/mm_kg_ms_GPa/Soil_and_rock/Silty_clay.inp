@@ -1,0 +1,22 @@
+** Silty clay (Mohr-Coulomb)
+** Model: Elastic, Mohr-Coulomb plasticity
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Xu L, Cheng X, Huang R et al. Local buckling behavior of buried pipeline under seismic
+**   oblique-reverse fault displacement. Scientific Reports 2022, 12, 20128
+** DOI: https://doi.org/10.1038/s41598-022-24728-y
+** Values from: Table 1, silty clay
+** Source license: CC BY 4.0
+** Note: The source gives a dilation angle of 0. Abaqus replaces it with 0.1 degrees and prints a
+**   warning.
+** Note: With different friction and dilation angles use the unsymmetric solver in Abaqus/Standard
+**   (*Step, unsymm=YES).
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Silty_clay
+*Density
+ 1.9e-06
+*Elastic
+ 0.033, 0.27
+*Mohr Coulomb
+ 22., 0.
+*Mohr Coulomb Hardening
+ 3.5e-05, 0.

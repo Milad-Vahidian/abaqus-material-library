@@ -1,0 +1,87 @@
+{
+ "id": "steel-ramor-500-jc",
+ "name": "Armor steel Ramor 500 (Johnson-Cook)",
+ "abaqus_name": "Armor_steel_Ramor_500",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity",
+ "tags": [
+  "armour steel",
+  "ballistic",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7850.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     201383000000.0,
+     0.33
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     1021000000.0,
+     965000000.0,
+     0.057,
+     0.84,
+     1800.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.001,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     452.0
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.2e-05
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Scazzosi R, Giglio M, Manes A et al. Experimental and Numerical Investigation on the Perforation Resistance of Double-Layered Metal Shield under High-Velocity Impact of Armor-Piercing Projectiles. Materials 2021, 14, 626",
+  "doi": "10.3390/ma14030626",
+  "where": "Table 5, column Ramor 500 (6.94 mm)",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The table does not list the room temperature. 293 K is assumed.",
+  "The source uses a Cockcroft-Latham failure criterion, which Abaqus does not have, so no damage data are included."
+ ]
+}

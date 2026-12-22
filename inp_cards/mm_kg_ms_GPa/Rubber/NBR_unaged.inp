@@ -1,0 +1,16 @@
+** NBR, unaged (Yeoh)
+** Model: Hyperelastic Yeoh
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Choi NY, Kim DS, Zhang SU et al. Design-Oriented Degradation Mapping and Hyperelastic
+**   Model-Switch Guidelines for Nitrile-Butadiene Rubber Seals. Polymers 2025, 17, 2316
+** DOI: https://doi.org/10.3390/polym17172316
+** Values from: Table 5, test 1 (unaged), second-order Yeoh
+** Source license: CC BY 4.0
+** Note: The source uses the second-order Yeoh model, so C30 = 0.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=NBR_unaged
+*Hyperelastic, yeoh
+ 0.000135, 4e-06, 0., 0., 0., 0.

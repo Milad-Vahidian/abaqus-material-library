@@ -1,0 +1,38 @@
+{
+ "id": "rubber-epdm-60a-yeoh",
+ "name": "EPDM 60 Shore A (Yeoh)",
+ "abaqus_name": "EPDM_60_Shore_A",
+ "category": "Rubber",
+ "model": "Hyperelastic Yeoh",
+ "tags": [
+  "elastomer",
+  "seal",
+  "O-ring",
+  "hydrogen"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_yeoh",
+   "table": [
+    [
+     664293.0,
+     -55174.0,
+     21166.0,
+     5e-10,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Park H, Kim H, Colom X. An Automated Sequential Computational Screening Workflow for Hydrogen Diffusion, Structural Response, and Fatigue Analysis of EPDM O-Rings Under High-Pressure Hydrogen Exposure. Polymers 2026, 18, 2115",
+  "doi": "10.3390/polym18172115",
+  "where": "Table 1, column EPDM 60A",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "The bulk modulus is high for Abaqus/Explicit, which suggests a bulk to shear modulus ratio of at most 100. Expect a warning and small time increments there."
+ ]
+}

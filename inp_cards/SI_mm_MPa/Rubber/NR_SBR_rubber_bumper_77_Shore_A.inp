@@ -1,0 +1,16 @@
+** NR/SBR rubber bumper, 77 Shore A (Yeoh)
+** Model: Hyperelastic Yeoh
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Huri D, Zhang Y. Prediction Accuracy of Hyperelastic Material Models for Rubber Bumper
+**   under Compressive Load. Polymers 2024, 16, 2534
+** DOI: https://doi.org/10.3390/polym16172534
+** Values from: Table 4, Yeoh 3rd order
+** Source license: CC BY 4.0
+** Note: Fitted to compression tests.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=NR_SBR_rubber_bumper_77_Shore_A
+*Hyperelastic, yeoh
+ 1.61168, 0.46206, 0.45899, 0., 0., 0.

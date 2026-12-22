@@ -1,0 +1,25 @@
+** Copper (Johnson-Cook)
+** Model: Johnson-Cook plasticity
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Heydari Astaraee A, Colombo C, Bagherifard S. Insights on metallic particle bonding to
+**   thermoplastic polymeric substrates during cold spray. Scientific Reports 2022, 12, 18123
+** DOI: https://doi.org/10.1038/s41598-022-22200-5
+** Values from: Table 2, column Copper
+** Source license: CC BY 4.0
+** Note: The source prints the modulus as 124 MPa. 124 GPa is stored, the value for copper.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Copper
+*Density
+ 8.96e-09
+*Elastic
+ 124000., 0.34
+*Plastic, hardening=JOHNSON COOK
+ 90., 292., 0.31, 1.09, 1083., 25.
+*Rate Dependent, type=JOHNSON COOK
+ 0.025, 1.
+*Conductivity
+ 386.
+*Specific Heat
+ 3.83e+08
+*Inelastic Heat Fraction
+ 0.9

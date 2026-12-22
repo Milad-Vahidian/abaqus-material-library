@@ -1,0 +1,31 @@
+** PEEK, 3D printed (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Gomez-Garcia D, Diaz-Alvarez J, Youssef G et al. Numerical Modeling of Orthogonal Cutting
+**   in 3D-Printed PEEK: Process Parameters and Simulation Validation. Polymers 2026, 18, 2639
+** DOI: https://doi.org/10.3390/polym18212639
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: The source prints the density as 1.10e9 t/mm3. The exponent must be -9, so 1100 kg/m3 is
+**   stored.
+** Note: The source does not state the room temperature. 293 K is assumed.
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=PEEK_3D_printed
+*Density
+ 1.1e-06
+*Elastic
+ 2., 0.38
+*Plastic, hardening=JOHNSON COOK
+ 0.08, 0.01, 1.2, 0.7, 340.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.034, 1e-06
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.05, 1.2, 0.252, -0.009, 1., 340.85, 19.85, 1e-06
+*Conductivity
+ 9.5e-07
+*Specific Heat
+ 2180.

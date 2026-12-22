@@ -1,0 +1,97 @@
+{
+ "id": "polymer-peek-printed-jc",
+ "name": "PEEK, 3D printed (Johnson-Cook)",
+ "abaqus_name": "PEEK_3D_printed",
+ "category": "Polymers",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "polyether ether ketone",
+  "thermoplastic",
+  "machining",
+  "additive manufacturing"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1100.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     2000000000.0,
+     0.38
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     80000000.0,
+     10000000.0,
+     1.2,
+     0.7,
+     614.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.034,
+     0.001
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.05,
+     1.2,
+     0.252,
+     -0.009,
+     1.0,
+     614.0,
+     293.0,
+     0.001
+    ]
+   ]
+  },
+  {
+   "type": "conductivity",
+   "table": [
+    [
+     0.95
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     2180.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Gómez-García D, Díaz-Álvarez J, Youssef G et al. Numerical Modeling of Orthogonal Cutting in 3D-Printed PEEK: Process Parameters and Simulation Validation. Polymers 2026, 18, 2639",
+  "doi": "10.3390/polym18212639",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source prints the density as 1.10e9 t/mm3. The exponent must be -9, so 1100 kg/m3 is stored.",
+  "The source does not state the room temperature. 293 K is assumed.",
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

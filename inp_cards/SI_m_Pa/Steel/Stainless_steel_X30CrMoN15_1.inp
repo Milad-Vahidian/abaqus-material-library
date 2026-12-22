@@ -1,0 +1,20 @@
+** Stainless steel X30CrMoN15-1 (Chaboche)
+** Model: Combined hardening (Chaboche) for cyclic loading
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Sajjad HM, Hanke S, Guler S et al. Modelling Cyclic Behaviour of Martensitic Steel with
+**   J2 Plasticity and Crystal Plasticity. Materials 2019, 12, 1767
+** DOI: https://doi.org/10.3390/ma12111767
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: Q-infinity is negative: this steel softens under cyclic loading.
+** Note: The second backstress has gamma = 0, so its hardening is linear and never saturates. Stay
+**   inside the strain range of the source.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Stainless_steel_X30CrMoN15_1
+*Elastic
+ 2.06e+11, 0.3
+*Plastic, hardening=COMBINED, data type=PARAMETERS, number backstresses=2
+ 7.542e+08, 1.30764e+11, 478., 2.1892e+10, 0.
+*Cyclic Hardening, parameters
+ 7.542e+08, -1.999e+08, 10.4

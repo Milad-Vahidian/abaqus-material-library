@@ -1,0 +1,95 @@
+{
+ "id": "aluminum-6061-t6-jc",
+ "name": "Aluminum 6061-T6 (Johnson-Cook)",
+ "abaqus_name": "Aluminum_6061_T6",
+ "category": "Aluminum",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "AA6061",
+  "crash",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     2703.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     69000000000.0,
+     0.33
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     324000000.0,
+     113000000.0,
+     0.42,
+     1.34,
+     925.0,
+     293.2
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.002,
+     0.0001
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     -0.77,
+     1.45,
+     0.47,
+     0.00314,
+     1.6,
+     925.0,
+     293.2,
+     0.0001
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     910.0
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Al-Rifaie H, Sumelka W. The Development of a New Shock Absorbing Uniaxial Graded Auxetic Damper (UGAD). Materials 2019, 12, 2573",
+  "doi": "10.3390/ma12162573",
+  "where": "Table 3, column AL6061-T6",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "d3 is printed as +0.47 in the source and stored unchanged.",
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

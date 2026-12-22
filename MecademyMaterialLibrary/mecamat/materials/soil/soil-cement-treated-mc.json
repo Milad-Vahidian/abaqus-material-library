@@ -1,0 +1,60 @@
+{
+ "id": "soil-cement-treated-mc",
+ "name": "Cement-treated soil, 6 % cement (Mohr-Coulomb)",
+ "abaqus_name": "Cement_treated_soil_6_cement",
+ "category": "Soil and rock",
+ "model": "Elastic, Mohr-Coulomb plasticity",
+ "tags": [
+  "soil",
+  "geotechnical",
+  "stabilized soil",
+  "soil cement"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1988.4
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     230000000.0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "type": "mohr_coulomb",
+   "table": [
+    [
+     25.0,
+     12.5
+    ]
+   ]
+  },
+  {
+   "type": "mohr_coulomb_hardening",
+   "table": [
+    [
+     275000.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Yang Y, Gong F, Xin G et al. Research on the Bearing-Deformation Characteristics of Prestressed Concrete Thin-Walled Pipe-Pile Cement-Soil Cushion-Composite Foundation. Materials 2026, 19, 4611",
+  "doi": "10.3390/ma19214611",
+  "where": "Table 5, cement dosage 6 %",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The density is the unit weight of 19.5 kN/m3 divided by 9.80665 m/s2.",
+  "With different friction and dilation angles use the unsymmetric solver in Abaqus/Standard (*Step, unsymm=YES)."
+ ]
+}

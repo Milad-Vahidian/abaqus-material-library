@@ -1,0 +1,17 @@
+** Rubber for viscoelastic dampers (Yeoh)
+** Model: Hyperelastic Yeoh
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Mehrabi MH, Suhatril M, Ibrahim Z et al. Modeling of a viscoelastic damper and its
+**   application in structural control. PLoS ONE 2017, 12, e0176480
+** DOI: https://doi.org/10.1371/journal.pone.0176480
+** Values from: Table 1
+** Source license: CC BY 4.0
+** Note: The source does not print the unit. MPa is assumed. Its viscoelastic (Prony) data are not
+**   included.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: The bulk modulus is high for Abaqus/Explicit, which suggests a bulk to shear modulus ratio
+**   of at most 100. Expect a warning and small time increments there.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Rubber_for_viscoelastic_dampers
+*Hyperelastic, yeoh
+ 352400., -20910., 1200., 1.5e-09, 0., 0.

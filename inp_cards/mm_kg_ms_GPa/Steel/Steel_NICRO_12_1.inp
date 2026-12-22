@@ -1,0 +1,22 @@
+** Steel NICRO 12.1 (Johnson-Cook)
+** Model: Johnson-Cook plasticity
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Alonso-Elias E, Rusinek A, Rubio-Diaz I et al. Experimental and Numerical Study of the
+**   Thermo-Viscoplastic Behavior of NICRO 12.1 for Perforation Tests. Materials 2020, 13, 4311
+** DOI: https://doi.org/10.3390/ma13194311
+** Values from: Tables 3 and 4
+** Source license: CC BY 4.0
+** Note: The source uses constant failure strains that depend on the projectile shape, so no damage
+**   data are included.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_NICRO_12_1
+*Density
+ 7.9e-06
+*Elastic
+ 205., 0.29
+*Plastic, hardening=JOHNSON COOK
+ 1.055, 0.469, 0.27, 1.13, 1519.85, 26.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.013, 0.001
+*Specific Heat
+ 477.

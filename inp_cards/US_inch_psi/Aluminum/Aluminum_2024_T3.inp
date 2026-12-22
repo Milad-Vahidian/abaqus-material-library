@@ -1,0 +1,27 @@
+** Aluminum 2024-T3 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Klosak M, Santiago R, Jankowiak T et al. The Influence of Temperature in the Al 2024-T3
+**   Aluminum Plates Subjected to Impact: Experimental and Numerical Approaches. Materials 2021, 14,
+**   4268
+** DOI: https://doi.org/10.3390/ma14154268
+** Values from: Table 1, first parameter set
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Aluminum_2024_T3
+*Density
+ 0.000259196
+*Elastic
+ 1.060226e+07, 0.29
+*Plastic, hardening=JOHNSON COOK
+ 38435., 61786.08, 0.34, 1.7, 501.85, 20.
+*Rate Dependent, type=JOHNSON COOK
+ 0.0083, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.13, 0.13, 1.5, 0.011, 0., 501.85, 20., 1.
+*Specific Heat
+ 1395003.

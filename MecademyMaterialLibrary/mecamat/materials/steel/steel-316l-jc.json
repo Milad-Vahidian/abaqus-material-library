@@ -1,0 +1,88 @@
+{
+ "id": "steel-316l-jc",
+ "name": "Stainless steel 316L (Johnson-Cook)",
+ "abaqus_name": "Stainless_steel_316L",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "AISI 316L",
+  "1.4404",
+  "austenitic",
+  "machining"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     8000.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     193000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     490000000.0,
+     600000000.0,
+     0.21,
+     0.6,
+     1727.15,
+     300.15
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.015,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.05,
+     3.44,
+     2.12,
+     0.002,
+     0.61,
+     1727.15,
+     300.15,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     500.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Börner R, Steinert P, Bandaru NK et al. Finite Element Analysis of Plastic Deformation in Ultrasonic Vibration Superimposed Face Milling of Steel X46Cr13. Micromachines 2024, 15, 730",
+  "doi": "10.3390/mi15060730",
+  "where": "Table 3 (Johnson-Cook data); density, modulus and specific heat from Elkaseer A et al. Materials 2019, 12, 2522, doi 10.3390/ma12162522 (CC BY 4.0)",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The sources give no Poisson ratio. 0.3 is assumed.",
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

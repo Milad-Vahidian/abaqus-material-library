@@ -1,0 +1,65 @@
+** Concrete C20/25 (concrete damaged plasticity)
+** Model: Concrete damaged plasticity (mean strength)
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: EN 1992-1-1:2004, Table 3.1 and Eq. (3.14); fib Model Code 2010, Sections 5.1.5.2 and
+**   5.1.8.2
+** Values from: Calculated by tools/formula_materials.py from fck = 20 MPa (fcm = 28 MPa)
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Mean strengths are used (fcm, fctm). They are not design values.
+** Note: The dilation angle of 30 degrees is a common starting value. Calibrate it, usually between
+**   30 and 40 degrees.
+** Note: The viscosity parameter is 0. If an Abaqus/Standard analysis does not converge, try a small
+**   value and check its effect.
+** Note: Tension softening is given against crack opening, so the results depend less on the mesh.
+**   Use elements with an aspect ratio close to one.
+** Note: Damage rule chosen for this library: dc = 1 - stress/fcm after the peak, dt = 0.9 (1 -
+**   stress/fctm).
+** Note: Tension damage is left out in metres. Abaqus computes the plastic displacement with a
+**   specimen length of one length unit, and one metre gives negative values. Use a millimetre
+**   system to get it.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Concrete_C20_25
+*Density
+ 2400.
+*Elastic
+ 2.9962e+10, 0.2
+*Concrete Damaged Plasticity
+ 30., 0.1, 1.16, 0.667, 0.
+*Concrete Compression Hardening
+ 1.12e+07, 0.
+ 1.5388e+07, 9.1271e-05
+ 1.8911e+07, 0.00016822
+ 2.1807e+07, 0.00026612
+ 2.4109e+07, 0.0003838
+ 2.5851e+07, 0.00052021
+ 2.7062e+07, 0.00067433
+ 2.777e+07, 0.00084524
+ 2.8e+07, 0.0010321
+ 2.7452e+07, 0.0013571
+ 2.5864e+07, 0.0017167
+ 2.3314e+07, 0.0021085
+ 1.9872e+07, 0.0025301
+ 1.5602e+07, 0.0029793
+*Concrete Tension Stiffening, type=DISPLACEMENT
+ 2210400., 0.
+ 1326300., 3.0082e-05
+ 442080., 6.0164e-05
+ 331560., 0.00012033
+ 221040., 0.00018049
+ 110520., 0.00024066
+ 24315., 0.00028758
+*Concrete Compression Damage
+ 0., 0.
+ 0., 9.1271e-05
+ 0., 0.00016822
+ 0., 0.00026612
+ 0., 0.0003838
+ 0., 0.00052021
+ 0., 0.00067433
+ 0., 0.00084524
+ 0., 0.0010321
+ 0.019575, 0.0013571
+ 0.076293, 0.0017167
+ 0.16737, 0.0021085
+ 0.29029, 0.0025301
+ 0.44277, 0.0029793

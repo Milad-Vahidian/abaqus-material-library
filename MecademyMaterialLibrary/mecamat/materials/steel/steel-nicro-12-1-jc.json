@@ -1,0 +1,70 @@
+{
+ "id": "steel-nicro-12-1-jc",
+ "name": "Steel NICRO 12.1 (Johnson-Cook)",
+ "abaqus_name": "Steel_NICRO_12_1",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity",
+ "tags": [
+  "martensitic stainless steel",
+  "perforation",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7900.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     205000000000.0,
+     0.29
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     1055000000.0,
+     469000000.0,
+     0.27,
+     1.13,
+     1793.0,
+     300.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.013,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     477.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Alonso-Elías E, Rusinek A, Rubio-Díaz I et al. Experimental and Numerical Study of the Thermo-Viscoplastic Behavior of NICRO 12.1 for Perforation Tests. Materials 2020, 13, 4311",
+  "doi": "10.3390/ma13194311",
+  "where": "Tables 3 and 4",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source uses constant failure strains that depend on the projectile shape, so no damage data are included."
+ ]
+}

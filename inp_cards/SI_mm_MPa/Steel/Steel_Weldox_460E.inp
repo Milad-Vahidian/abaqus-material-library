@@ -1,0 +1,30 @@
+** Steel Weldox 460E (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Al-Rifaie H, Sumelka W. Improving the Blast Resistance of Large Steel Gates-Numerical
+**   Study. Materials 2020, 13, 2121
+** DOI: https://doi.org/10.3390/ma13092121
+** Values from: Table 1
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_Weldox_460E
+*Density
+ 7.85e-09
+*Elastic
+ 200000., 0.33
+*Plastic, hardening=JOHNSON COOK
+ 490., 807., 0.73, 0.94, 1526.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.0114, 0.0005
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.0705, 1.732, 0.54, -0.015, 0., 1526.85, 19.85, 0.0005
+*Specific Heat
+ 4.52e+08
+*Expansion
+ 1.1e-05
+*Inelastic Heat Fraction
+ 0.9

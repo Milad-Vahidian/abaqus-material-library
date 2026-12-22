@@ -1,0 +1,49 @@
+{
+ "id": "polymer-hpla-printed",
+ "name": "HPLA, 3D printed (orthotropic elastic)",
+ "abaqus_name": "HPLA_3D_printed",
+ "category": "Polymers",
+ "model": "Orthotropic elastic (engineering constants)",
+ "tags": [
+  "PLA",
+  "FDM",
+  "FFF",
+  "additive manufacturing"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1240.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_engineering_constants",
+   "table": [
+    [
+     3275000000.0,
+     2870000000.0,
+     2870000000.0,
+     0.428,
+     0.2944,
+     0.435,
+     1000000000.0,
+     1000000000.0,
+     1146000000.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Stanciu MD, Drăghicescu Teodorescu H, Teșulă I et al. Experimental and Numerical Investigation of Mechanical Properties of Hyper Polylactic Acid (HPLA). Polymers 2026, 18, 624",
+  "doi": "10.3390/polym18050624",
+  "where": "Table 4",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives nu31 = 0.258. Abaqus needs nu13 = nu31 x E1/E3 = 0.2944.",
+  "Assign a material orientation. Without it the directions 1, 2 and 3 have no meaning."
+ ]
+}

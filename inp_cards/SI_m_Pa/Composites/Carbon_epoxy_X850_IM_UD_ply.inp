@@ -1,0 +1,19 @@
+** Carbon/epoxy X850/IM+ UD ply (Hashin)
+** Model: Orthotropic lamina with Hashin damage initiation
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Xu W, Liu L, Xu W et al. Experiments and Finite Element Simulations of Composite
+**   Laminates Following Low Velocity On-Edge Impact Damage. Polymers 2022, 14, 1744
+** DOI: https://doi.org/10.3390/polym14091744
+** Values from: Table 1
+** Source license: CC BY 4.0
+** Note: The source gives no fracture energies. Add Damage Evolution, otherwise the stiffness does
+**   not drop after initiation.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material
+**   orientation. Direction 1 is the fiber.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Carbon_epoxy_X850_IM_UD_ply
+*Elastic, type=LAMINA
+ 1.64e+11, 9.8e+09, 0.33, 4.4e+09, 4.4e+09, 3.1e+09
+*Damage Initiation, criterion=HASHIN
+ 3.086e+09, 1.492e+09, 7.3e+07, 2.75e+08, 9.6e+07, 1.05e+08

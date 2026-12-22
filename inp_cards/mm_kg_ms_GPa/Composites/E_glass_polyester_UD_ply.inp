@@ -1,0 +1,20 @@
+** E-glass/polyester UD ply (Hashin)
+** Model: Orthotropic lamina with Hashin damage
+** Units: mm-kg-ms (mm, kg, ms, kN, GPa), temperature in Celsius
+** Source: Zhang Y, Van Paepegem W, De Corte W et al. An Enhanced Progressive Damage Model for
+**   Laminated Fiber-Reinforced Composites Using the 3D Hashin Failure Criterion: A Multi-Level
+**   Analysis and Validation. Materials 2024, 17, 5176
+** DOI: https://doi.org/10.3390/ma17215176
+** Values from: Table 2
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material
+**   orientation. Direction 1 is the fiber.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=E_glass_polyester_UD_ply
+*Elastic, type=LAMINA
+ 33.457, 9.883, 0.32, 2.963, 2.963, 3.53
+*Damage Initiation, criterion=HASHIN
+ 0.87, 0.5, 0.03, 0.135, 0.06, 0.06
+*Damage Evolution, type=ENERGY
+ 0.012, 0.0047, 0.0001, 0.0016

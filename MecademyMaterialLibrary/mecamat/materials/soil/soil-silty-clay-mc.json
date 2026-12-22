@@ -1,0 +1,59 @@
+{
+ "id": "soil-silty-clay-mc",
+ "name": "Silty clay (Mohr-Coulomb)",
+ "abaqus_name": "Silty_clay",
+ "category": "Soil and rock",
+ "model": "Elastic, Mohr-Coulomb plasticity",
+ "tags": [
+  "soil",
+  "geotechnical",
+  "clay"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     1900.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     33000000.0,
+     0.27
+    ]
+   ]
+  },
+  {
+   "type": "mohr_coulomb",
+   "table": [
+    [
+     22.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "type": "mohr_coulomb_hardening",
+   "table": [
+    [
+     35000.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Xu L, Cheng X, Huang R et al. Local buckling behavior of buried pipeline under seismic oblique-reverse fault displacement. Scientific Reports 2022, 12, 20128",
+  "doi": "10.1038/s41598-022-24728-y",
+  "where": "Table 1, silty clay",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives a dilation angle of 0. Abaqus replaces it with 0.1 degrees and prints a warning.",
+  "With different friction and dilation angles use the unsymmetric solver in Abaqus/Standard (*Step, unsymm=YES)."
+ ]
+}

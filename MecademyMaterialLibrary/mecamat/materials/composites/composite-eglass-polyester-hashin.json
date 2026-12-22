@@ -1,0 +1,61 @@
+{
+ "id": "composite-eglass-polyester-hashin",
+ "name": "E-glass/polyester UD ply (Hashin)",
+ "abaqus_name": "E_glass_polyester_UD_ply",
+ "category": "Composites",
+ "model": "Orthotropic lamina with Hashin damage",
+ "tags": [
+  "GFRP",
+  "glass fiber",
+  "laminate"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_lamina",
+   "table": [
+    [
+     33457000000.0,
+     9883000000.0,
+     0.32,
+     2963000000.0,
+     2963000000.0,
+     3530000000.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_hashin",
+   "table": [
+    [
+     870000000.0,
+     500000000.0,
+     30000000.0,
+     135000000.0,
+     60000000.0,
+     60000000.0
+    ]
+   ]
+  },
+  {
+   "type": "evolution_hashin_energy",
+   "table": [
+    [
+     12000.0,
+     4700.0,
+     100.0,
+     1600.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Zhang Y, Van Paepegem W, De Corte W et al. An Enhanced Progressive Damage Model for Laminated Fiber-Reinforced Composites Using the 3D Hashin Failure Criterion: A Multi-Level Analysis and Validation. Materials 2024, 17, 5176",
+  "doi": "10.3390/ma17215176",
+  "where": "Table 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material orientation. Direction 1 is the fiber."
+ ]
+}

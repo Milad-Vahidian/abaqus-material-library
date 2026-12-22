@@ -1,0 +1,23 @@
+** Filled natural rubber, 283 to 393 K (Yeoh)
+** Model: Hyperelastic Yeoh, temperature-dependent
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Fu X, Wang Z, Ma L et al. Ability of Constitutive Models to Characterize the Temperature
+**   Dependence of Rubber Hyperelasticity and to Predict the Stress-Strain Behavior of Filled Rubber
+**   under Different Defor Mation States. Polymers 2021, 13, 369
+** DOI: https://doi.org/10.3390/polym13030369
+** Values from: Table 3, column NR-1
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Filled_natural_rubber_283_to_393_K
+*Hyperelastic, yeoh
+ 75.11795, -4.857314, 2.159612, 0., 0., 0., 9.85
+ 66.1227, -3.730371, 1.917399, 0., 0., 0., 29.85
+ 63.50477, -2.718007, 1.644728, 0., 0., 0., 49.85
+ 63.69332, -1.213966, 1.061676, 0., 0., 0., 69.85
+ 56.96357, 0.1522896, 0.6468683, 0., 0., 0., 89.85
+ 61.03768, 0.1274882, 0.668624, 0., 0., 0., 99.85
+ 64.50988, 1.578011, 0.3828996, 0., 0., 0., 109.85
+ 58.55464, 2.262589, 0.3103808, 0., 0., 0., 119.85

@@ -1,0 +1,21 @@
+** Tungsten alloy (Johnson-Cook)
+** Model: Johnson-Cook plasticity
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Wang Y, Yuan M, Zhou P et al. Effects of TC4 Thickness on the Penetration Resistance
+**   Behavior of Ti-Al_3Ti Metal-Intermetallic Laminated Composites. Materials 2025, 18, 1846
+** DOI: https://doi.org/10.3390/ma18081846
+** Values from: Table 3, column W
+** Source license: CC BY 4.0
+** Note: The source does not state the reference strain rate. 1 1/s is assumed.
+** Note: The source does not state the room temperature. 293 K is assumed.
+** Note: The source prints the unit of A and B as GPa. The values are MPa.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Tungsten_alloy
+*Density
+ 0.001618805
+*Elastic
+ 4.49617e+07, 0.3
+*Plastic, hardening=JOHNSON COOK
+ 218426.8, 25671.68, 0.12, 1.1, 1478.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.016, 1.

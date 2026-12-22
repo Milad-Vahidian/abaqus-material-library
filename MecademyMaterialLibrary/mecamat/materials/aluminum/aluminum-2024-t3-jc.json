@@ -1,0 +1,86 @@
+{
+ "id": "aluminum-2024-t3-jc",
+ "name": "Aluminum 2024-T3 (Johnson-Cook)",
+ "abaqus_name": "Aluminum_2024_T3",
+ "category": "Aluminum",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "AA2024",
+  "aerospace",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     2770.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     73100000000.0,
+     0.29
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     265000000.0,
+     426000000.0,
+     0.34,
+     1.7,
+     775.0,
+     293.15
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.0083,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.13,
+     0.13,
+     1.5,
+     0.011,
+     0.0,
+     775.0,
+     293.15,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     900.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Klosak M, Santiago R, Jankowiak T et al. The Influence of Temperature in the Al 2024-T3 Aluminum Plates Subjected to Impact: Experimental and Numerical Approaches. Materials 2021, 14, 4268",
+  "doi": "10.3390/ma14154268",
+  "where": "Table 1, first parameter set",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

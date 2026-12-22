@@ -1,0 +1,20 @@
+** EPDM, unaged (Ogden N=1)
+** Model: Hyperelastic Ogden, N = 1
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Xie Z, Huang X, Zhang K et al. Thermo-Oxidative Aging Effects on Hyperelastic Behavior of
+**   EPDM Rubber: A Constitutive Modeling Approach. Materials 2025, 18, 2236
+** DOI: https://doi.org/10.3390/ma18102236
+** Values from: Section 4, unaged EPDM: mu = -0.8414 MPa, alpha = -6.26
+** Source license: CC BY 4.0
+** Note: The source uses W = sum of mu_p/alpha_p (...). Abaqus uses 2 mu_i/alpha_i^2 (...), so mu_i
+**   = mu_p x alpha_p / 2 is stored.
+** Note: Fitted to uniaxial tension only.
+** Note: Abaqus 2024 reports this material as unstable in biaxial tension above a nominal strain of
+**   5.88 (588 %). It is stable in theory, so this is probably a rounding effect.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit
+**   then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=EPDM_unaged
+*Hyperelastic, n=1, ogden
+ 2633582., -6.26, 0.

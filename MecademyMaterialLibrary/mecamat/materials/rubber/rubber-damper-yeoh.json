@@ -1,0 +1,38 @@
+{
+ "id": "rubber-damper-yeoh",
+ "name": "Rubber for viscoelastic dampers (Yeoh)",
+ "abaqus_name": "Rubber_for_viscoelastic_dampers",
+ "category": "Rubber",
+ "model": "Hyperelastic Yeoh",
+ "tags": [
+  "elastomer",
+  "damper",
+  "seismic"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_yeoh",
+   "table": [
+    [
+     352400.0,
+     -20910.0,
+     1200.0,
+     1.5e-09,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Mehrabi MH, Suhatril M, Ibrahim Z et al. Modeling of a viscoelastic damper and its application in structural control. PLoS ONE 2017, 12, e0176480",
+  "doi": "10.1371/journal.pone.0176480",
+  "where": "Table 1",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source does not print the unit. MPa is assumed. Its viscoelastic (Prony) data are not included.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "The bulk modulus is high for Abaqus/Explicit, which suggests a bulk to shear modulus ratio of at most 100. Expect a warning and small time increments there."
+ ]
+}

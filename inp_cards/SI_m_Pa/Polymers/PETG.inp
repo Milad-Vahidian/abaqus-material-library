@@ -1,0 +1,17 @@
+** PETG (elastic, perfectly plastic)
+** Model: Isotropic elastic, perfectly plastic
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Mian SH, Umer U, Moiduddin K et al. Finite Element Analysis of Upper Limb Splint Designs
+**   and Materials for 3D Printing. Polymers 2023, 15, 2993
+** DOI: https://doi.org/10.3390/polym15142993
+** Values from: Table 2
+** Source license: CC BY 4.0
+** Note: The source gives only the yield strength, so there is no strain hardening.
+** Note: Printed parts are weaker across the layers. Test your own print settings.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=PETG
+*Elastic
+ 2.2e+09, 0.33
+*Plastic
+ 5e+07, 0.

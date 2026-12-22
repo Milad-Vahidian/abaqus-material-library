@@ -1,0 +1,63 @@
+{
+ "id": "composite-cfrp-86gpa-hashin",
+ "name": "Carbon/epoxy UD ply, E1 = 86 GPa (Hashin)",
+ "abaqus_name": "Carbon_epoxy_UD_ply_E1_86_GPa",
+ "category": "Composites",
+ "model": "Orthotropic lamina with Hashin damage",
+ "tags": [
+  "CFRP",
+  "carbon fiber",
+  "laminate",
+  "tube"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_lamina",
+   "table": [
+    [
+     85593000000.0,
+     7982000000.0,
+     0.37,
+     2365000000.0,
+     2365000000.0,
+     2476000000.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_hashin",
+   "table": [
+    [
+     1220000000.0,
+     870000000.0,
+     36200000.0,
+     67000000.0,
+     55000000.0,
+     55000000.0
+    ]
+   ]
+  },
+  {
+   "type": "evolution_hashin_energy",
+   "table": [
+    [
+     76000.0,
+     34000.0,
+     600.0,
+     2100.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Luo X, Li Y, Wang L et al. Study on Axial Compression Performance of CFRP-Aluminum Alloy Laminated Short Tubes. Materials 2025, 18, 3480",
+  "doi": "10.3390/ma18153480",
+  "where": "Tables 7 and 8",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source prints the unit of the shear moduli as GPa. The values are MPa.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material orientation. Direction 1 is the fiber."
+ ]
+}

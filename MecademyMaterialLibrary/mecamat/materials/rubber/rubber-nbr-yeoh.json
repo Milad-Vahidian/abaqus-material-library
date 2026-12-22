@@ -1,0 +1,38 @@
+{
+ "id": "rubber-nbr-yeoh",
+ "name": "NBR, unaged (Yeoh)",
+ "abaqus_name": "NBR_unaged",
+ "category": "Rubber",
+ "model": "Hyperelastic Yeoh",
+ "tags": [
+  "nitrile rubber",
+  "elastomer",
+  "seal"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_yeoh",
+   "table": [
+    [
+     135000.0,
+     4000.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Choi NY, Kim DS, Zhang SU et al. Design-Oriented Degradation Mapping and Hyperelastic Model-Switch Guidelines for Nitrile-Butadiene Rubber Seals. Polymers 2025, 17, 2316",
+  "doi": "10.3390/polym17172316",
+  "where": "Table 5, test 1 (unaged), second-order Yeoh",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source uses the second-order Yeoh model, so C30 = 0.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

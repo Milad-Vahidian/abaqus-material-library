@@ -1,0 +1,35 @@
+{
+ "id": "rubber-dragon-skin-10-mr",
+ "name": "Dragon Skin 10 silicone (Mooney-Rivlin)",
+ "abaqus_name": "Dragon_Skin_10_silicone",
+ "category": "Rubber",
+ "model": "Hyperelastic Mooney-Rivlin",
+ "tags": [
+  "elastomer",
+  "silicone",
+  "soft robotics"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_mooney_rivlin",
+   "table": [
+    [
+     35000.0,
+     3000.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Jen N, Bessa GM, Nicolson K et al. Elastomeric tubes with self-regulated distension. iScience 2022, 25, 104369",
+  "doi": "10.1016/j.isci.2022.104369",
+  "where": "Table of material coefficients, Dragon Skin 10 SLOW",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "Fitted after loading cycles up to 200 % strain, so the first-loading stiffness (Mullins effect) is not included.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

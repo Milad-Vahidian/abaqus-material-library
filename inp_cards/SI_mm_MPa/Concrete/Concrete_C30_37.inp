@@ -1,0 +1,70 @@
+** Concrete C30/37 (concrete damaged plasticity)
+** Model: Concrete damaged plasticity (mean strength)
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: EN 1992-1-1:2004, Table 3.1 and Eq. (3.14); fib Model Code 2010, Sections 5.1.5.2 and
+**   5.1.8.2
+** Values from: Calculated by tools/formula_materials.py from fck = 30 MPa (fcm = 38 MPa)
+** Source license: Published formula (facts and numbers, no license needed)
+** Note: Mean strengths are used (fcm, fctm). They are not design values.
+** Note: The dilation angle of 30 degrees is a common starting value. Calibrate it, usually between
+**   30 and 40 degrees.
+** Note: The viscosity parameter is 0. If an Abaqus/Standard analysis does not converge, try a small
+**   value and check its effect.
+** Note: Tension softening is given against crack opening, so the results depend less on the mesh.
+**   Use elements with an aspect ratio close to one.
+** Note: Damage rule chosen for this library: dc = 1 - stress/fcm after the peak, dt = 0.9 (1 -
+**   stress/fctm).
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Concrete_C30_37
+*Density
+ 2.4e-09
+*Elastic
+ 32837., 0.2
+*Concrete Damaged Plasticity
+ 30., 0.1, 1.16, 0.667, 0.
+*Concrete Compression Hardening
+ 15.2, 0.
+ 20.478, 7.9441e-05
+ 25.078, 0.00014775
+ 28.993, 0.00023694
+ 32.213, 0.00034726
+ 34.733, 0.00047894
+ 36.542, 0.00063222
+ 37.634, 0.00080737
+ 38., 0.0010046
+ 37.391, 0.0012908
+ 35.553, 0.0016144
+ 32.467, 0.001976
+ 28.114, 0.0023762
+ 22.475, 0.0028156
+*Concrete Tension Stiffening, type=DISPLACEMENT
+ 2.8965, 0.
+ 1.7379, 0.024254
+ 0.57929, 0.048508
+ 0.43447, 0.097016
+ 0.28965, 0.14552
+ 0.14482, 0.19403
+ 0.031861, 0.23187
+*Concrete Compression Damage
+ 0., 0.
+ 0., 7.9441e-05
+ 0., 0.00014775
+ 0., 0.00023694
+ 0., 0.00034726
+ 0., 0.00047894
+ 0., 0.00063222
+ 0., 0.00080737
+ 0., 0.0010046
+ 0.016017, 0.0012908
+ 0.064389, 0.0016144
+ 0.1456, 0.001976
+ 0.26016, 0.0023762
+ 0.40856, 0.0028156
+*Concrete Tension Damage, type=DISPLACEMENT
+ 0., 0.
+ 0.36, 0.024254
+ 0.72, 0.048508
+ 0.765, 0.097016
+ 0.81, 0.14552
+ 0.855, 0.19403
+ 0.8901, 0.23187

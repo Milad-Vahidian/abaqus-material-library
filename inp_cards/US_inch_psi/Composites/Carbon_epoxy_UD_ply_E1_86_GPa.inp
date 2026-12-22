@@ -1,0 +1,20 @@
+** Carbon/epoxy UD ply, E1 = 86 GPa (Hashin)
+** Model: Orthotropic lamina with Hashin damage
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Luo X, Li Y, Wang L et al. Study on Axial Compression Performance of CFRP-Aluminum Alloy
+**   Laminated Short Tubes. Materials 2025, 18, 3480
+** DOI: https://doi.org/10.3390/ma18153480
+** Values from: Tables 7 and 8
+** Source license: CC BY 4.0
+** Note: The source prints the unit of the shear moduli as GPa. The values are MPa.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Note: Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material
+**   orientation. Direction 1 is the fiber.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Carbon_epoxy_UD_ply_E1_86_GPa
+*Elastic, type=LAMINA
+ 1.241422e+07, 1157691., 0.37, 343014.2, 343014.2, 359113.4
+*Damage Initiation, criterion=HASHIN
+ 176946., 126182.8, 5250.366, 9717.528, 7977.076, 7977.076
+*Damage Evolution, type=ENERGY
+ 433.9712, 194.145, 3.426088, 11.99131

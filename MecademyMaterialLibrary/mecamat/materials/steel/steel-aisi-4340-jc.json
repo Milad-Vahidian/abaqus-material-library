@@ -1,0 +1,103 @@
+{
+ "id": "steel-aisi-4340-jc",
+ "name": "Steel AISI 4340 (Johnson-Cook)",
+ "abaqus_name": "Steel_AISI_4340",
+ "category": "Steel",
+ "model": "Johnson-Cook plasticity and damage",
+ "tags": [
+  "34CrNiMo6",
+  "1.6582",
+  "machining",
+  "impact"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     7830.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     205000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_johnson_cook",
+   "table": [
+    [
+     792000000.0,
+     510000000.0,
+     0.26,
+     1.03,
+     1793.0,
+     293.0
+    ]
+   ]
+  },
+  {
+   "type": "rate_johnson_cook",
+   "table": [
+    [
+     0.013,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_johnson_cook",
+   "table": [
+    [
+     0.05,
+     3.44,
+     2.12,
+     0.002,
+     0.61,
+     1793.0,
+     293.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     477.0
+    ]
+   ]
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.1e-05
+    ]
+   ]
+  },
+  {
+   "type": "inelastic_heat_fraction",
+   "table": [
+    [
+     0.9
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Karantza KD, Manolakos DE. Numerical Study on the Development of Adiabatic Shear Bands During High Strain-Rate Compression of AISI 1045 Steel: A Comparative Analysis Between Plane-Strain and Axisymmetric Problems. Materials 2024, 17, 5286",
+  "doi": "10.3390/ma17215286",
+  "where": "Table 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print it with the opposite sign.",
+  "Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add Damage Evolution, because its value depends on your element size."
+ ]
+}

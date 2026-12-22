@@ -1,0 +1,245 @@
+{
+ "id": "concrete-c35-45",
+ "name": "Concrete C35/45 (concrete damaged plasticity)",
+ "abaqus_name": "Concrete_C35_45",
+ "category": "Concrete",
+ "model": "Concrete damaged plasticity (mean strength)",
+ "tags": [
+  "concrete",
+  "cdp",
+  "beton",
+  "eurocode 2",
+  "C35"
+ ],
+ "behaviors": [
+  {
+   "type": "density",
+   "table": [
+    [
+     2400.0
+    ]
+   ]
+  },
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     34077000000.0,
+     0.2
+    ]
+   ]
+  },
+  {
+   "type": "concrete_damaged_plasticity",
+   "table": [
+    [
+     30.0,
+     0.1,
+     1.16,
+     0.667,
+     0.0
+    ]
+   ]
+  },
+  {
+   "type": "concrete_compression_hardening",
+   "table": [
+    [
+     17200000.0,
+     0.0
+    ],
+    [
+     22989000.0,
+     7.3037e-05
+    ],
+    [
+     28104000.0,
+     0.00013704
+    ],
+    [
+     32517000.0,
+     0.00022163
+    ],
+    [
+     36200000.0,
+     0.00032765
+    ],
+    [
+     39122000.0,
+     0.00045599
+    ],
+    [
+     41253000.0,
+     0.00060757
+    ],
+    [
+     42557000.0,
+     0.00078339
+    ],
+    [
+     43000000.0,
+     0.00098449
+    ],
+    [
+     42373000.0,
+     0.0012536
+    ],
+    [
+     40449000.0,
+     0.0015608
+    ],
+    [
+     37159000.0,
+     0.0019081
+    ],
+    [
+     32428000.0,
+     0.0022977
+    ],
+    [
+     26179000.0,
+     0.0027318
+    ]
+   ]
+  },
+  {
+   "type": "concrete_tension_stiffening",
+   "table": [
+    [
+     3210000.0,
+     0.0
+    ],
+    [
+     1926000.0,
+     2.2378e-05
+    ],
+    [
+     641990.0,
+     4.4756e-05
+    ],
+    [
+     481490.0,
+     8.9511e-05
+    ],
+    [
+     321000.0,
+     0.00013427
+    ],
+    [
+     160500.0,
+     0.00017902
+    ],
+    [
+     35310.0,
+     0.00021393
+    ]
+   ]
+  },
+  {
+   "type": "concrete_compression_damage",
+   "table": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     7.3037e-05
+    ],
+    [
+     0.0,
+     0.00013704
+    ],
+    [
+     0.0,
+     0.00022163
+    ],
+    [
+     0.0,
+     0.00032765
+    ],
+    [
+     0.0,
+     0.00045599
+    ],
+    [
+     0.0,
+     0.00060757
+    ],
+    [
+     0.0,
+     0.00078339
+    ],
+    [
+     0.0,
+     0.00098449
+    ],
+    [
+     0.014579,
+     0.0012536
+    ],
+    [
+     0.059328,
+     0.0015608
+    ],
+    [
+     0.13585,
+     0.0019081
+    ],
+    [
+     0.24586,
+     0.0022977
+    ],
+    [
+     0.39119,
+     0.0027318
+    ]
+   ]
+  },
+  {
+   "type": "concrete_tension_damage",
+   "table": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.36,
+     2.2378e-05
+    ],
+    [
+     0.72,
+     4.4756e-05
+    ],
+    [
+     0.765,
+     8.9511e-05
+    ],
+    [
+     0.81,
+     0.00013427
+    ],
+    [
+     0.855,
+     0.00017902
+    ],
+    [
+     0.8901,
+     0.00021393
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "EN 1992-1-1:2004, Table 3.1 and Eq. (3.14); fib Model Code 2010, Sections 5.1.5.2 and 5.1.8.2",
+  "where": "Calculated by tools/formula_materials.py from fck = 35 MPa (fcm = 43 MPa)",
+  "license": "Published formula (facts and numbers, no license needed)"
+ },
+ "notes": [
+  "Mean strengths are used (fcm, fctm). They are not design values.",
+  "The dilation angle of 30 degrees is a common starting value. Calibrate it, usually between 30 and 40 degrees.",
+  "The viscosity parameter is 0. If an Abaqus/Standard analysis does not converge, try a small value and check its effect.",
+  "Tension softening is given against crack opening, so the results depend less on the mesh. Use elements with an aspect ratio close to one.",
+  "Damage rule chosen for this library: dc = 1 - stress/fcm after the peak, dt = 0.9 (1 - stress/fctm)."
+ ]
+}

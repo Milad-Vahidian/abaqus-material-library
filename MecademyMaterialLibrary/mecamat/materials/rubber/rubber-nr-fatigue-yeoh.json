@@ -1,0 +1,95 @@
+{
+ "id": "rubber-nr-fatigue-yeoh",
+ "name": "Filled natural rubber, 20 to 110 C (Yeoh)",
+ "abaqus_name": "Filled_natural_rubber_20_to_110_C",
+ "category": "Rubber",
+ "model": "Hyperelastic Yeoh, temperature-dependent",
+ "tags": [
+  "natural rubber",
+  "NR",
+  "elastomer",
+  "fatigue",
+  "temperature"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_yeoh",
+   "table": [
+    [
+     1014000.0,
+     34130.0,
+     2660.0,
+     0.0,
+     0.0,
+     0.0,
+     293.15
+    ],
+    [
+     909800.0,
+     17240.0,
+     4980.0,
+     0.0,
+     0.0,
+     0.0,
+     308.15
+    ],
+    [
+     860200.0,
+     17990.0,
+     1120.0,
+     0.0,
+     0.0,
+     0.0,
+     323.15
+    ],
+    [
+     782500.0,
+     -9600.0,
+     4330.0,
+     0.0,
+     0.0,
+     0.0,
+     338.15
+    ],
+    [
+     675200.0,
+     -920.0,
+     1880.0,
+     0.0,
+     0.0,
+     0.0,
+     353.15
+    ],
+    [
+     510600.0,
+     -5900.0,
+     2230.0,
+     0.0,
+     0.0,
+     0.0,
+     368.15
+    ],
+    [
+     457600.0,
+     -5990.0,
+     2620.0,
+     0.0,
+     0.0,
+     0.0,
+     383.15
+    ]
+   ],
+   "temperature_dependent": true
+  }
+ ],
+ "source": {
+  "citation": "Zhang J, Xue F, Wang Y et al. Strain energy-based rubber fatigue life prediction under the influence of temperature. Royal Society Open Science 2018, 5, 180951",
+  "doi": "10.1098/rsos.180951",
+  "where": "Tables 1 and 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

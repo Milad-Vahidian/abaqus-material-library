@@ -1,0 +1,28 @@
+** Armor steel Ramor 500 (Johnson-Cook)
+** Model: Johnson-Cook plasticity
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Scazzosi R, Giglio M, Manes A et al. Experimental and Numerical Investigation on the
+**   Perforation Resistance of Double-Layered Metal Shield under High-Velocity Impact of
+**   Armor-Piercing Projectiles. Materials 2021, 14, 626
+** DOI: https://doi.org/10.3390/ma14030626
+** Values from: Table 5, column Ramor 500 (6.94 mm)
+** Source license: CC BY 4.0
+** Note: The table does not list the room temperature. 293 K is assumed.
+** Note: The source uses a Cockcroft-Latham failure criterion, which Abaqus does not have, so no
+**   damage data are included.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Armor_steel_Ramor_500
+*Density
+ 7850.
+*Elastic
+ 2.01383e+11, 0.33
+*Plastic, hardening=JOHNSON COOK
+ 1.021e+09, 9.65e+08, 0.057, 0.84, 1526.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.001, 0.0005
+*Specific Heat
+ 452.
+*Expansion
+ 1.2e-05
+*Inelastic Heat Fraction
+ 0.9

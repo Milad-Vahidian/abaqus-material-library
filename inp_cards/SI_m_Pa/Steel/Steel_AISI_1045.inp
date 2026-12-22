@@ -1,0 +1,31 @@
+** Steel AISI 1045 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Karantza KD, Manolakos DE. Numerical Study on the Development of Adiabatic Shear Bands
+**   During High Strain-Rate Compression of AISI 1045 Steel: A Comparative Analysis Between
+**   Plane-Strain and Axisymmetric Problems. Materials 2024, 17, 5286
+** DOI: https://doi.org/10.3390/ma17215286
+** Values from: Table 1
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Steel_AISI_1045
+*Density
+ 7800.
+*Elastic
+ 2e+11, 0.3
+*Plastic, hardening=JOHNSON COOK
+ 5.531e+08, 6.008e+08, 0.234, 1., 1459.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.0122, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.06, 3.31, 1.96, 0.0018, 0.58, 1459.85, 19.85, 1.
+*Specific Heat
+ 432.6
+*Expansion
+ 1.1e-05
+*Inelastic Heat Fraction
+ 0.9

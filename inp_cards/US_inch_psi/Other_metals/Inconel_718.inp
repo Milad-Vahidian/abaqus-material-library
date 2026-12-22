@@ -1,0 +1,46 @@
+** Inconel 718 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Wang B, Liu Z, Hou X et al. Influences of Cutting Speed and Material Mechanical
+**   Properties on Chip Deformation and Fracture during High-Speed Cutting of Inconel 718. Materials
+**   2018, 11, 461
+** DOI: https://doi.org/10.3390/ma11040461
+** Values from: Tables 1, 2 and 3
+** Source license: CC BY 4.0
+** Note: The source does not state the reference strain rate. 1 1/s is assumed.
+** Note: The Poisson ratio is interpolated to the temperatures of the modulus table.
+** Note: The first modulus (200 GPa) is stored at 93 K as printed in the source. It may be meant for
+**   293 K.
+** Note: The room temperature of 293 K is taken from the property table. The expansion coefficient
+**   is the value for 293 to 373 K.
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Inconel_718
+*Density
+ 0.0007710378
+*Elastic
+ 2.900755e+07, 0.3, -180.15
+ 2.625183e+07, 0.3046, 299.85
+ 2.320604e+07, 0.3145, 499.85
+ 2.045032e+07, 0.32, 699.85
+*Plastic, hardening=JOHNSON COOK
+ 187098.7, 129808.8, 0.526, 1.55, 1299.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.016, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.04, 0.75, 1.45, 0.04, 0.89, 1299.85, 19.85, 1.
+*Conductivity
+ 2.389719, 19.85
+ 3.304691, 99.85
+ 4.001599, 299.85
+ 4.406255, 499.85
+*Specific Heat
+ 674251.3, 19.85
+ 746171.5, 299.85
+ 797941.6, 499.85
+ 888771.8, 699.85
+*Expansion
+ 1.18e-05

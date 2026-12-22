@@ -1,0 +1,56 @@
+{
+ "id": "rubber-phenyl-silicone-neo-hooke",
+ "name": "Phenyl silicone rubber, -70 to 25 C (neo-Hooke)",
+ "abaqus_name": "Phenyl_silicone_rubber_70_to_25_C",
+ "category": "Rubber",
+ "model": "Hyperelastic neo-Hooke, temperature-dependent",
+ "tags": [
+  "elastomer",
+  "silicone",
+  "seal",
+  "low temperature"
+ ],
+ "behaviors": [
+  {
+   "type": "hyperelastic_neo_hooke",
+   "table": [
+    [
+     1887077.28,
+     0.0,
+     203.15
+    ],
+    [
+     1859570.09,
+     0.0,
+     218.15
+    ],
+    [
+     1856303.78,
+     0.0,
+     248.15
+    ],
+    [
+     1819483.99,
+     0.0,
+     273.15
+    ],
+    [
+     1817807.86,
+     0.0,
+     298.15
+    ]
+   ],
+   "temperature_dependent": true
+  }
+ ],
+ "source": {
+  "citation": "Shi H, Wu J, Chen Z et al. Sealing Performance of Phenyl-Silicone Rubber Based on Constitutive Model Under Thermo-Oxidative Aging. Polymers 2026, 18, 350",
+  "doi": "10.3390/polym18030350",
+  "where": "Table 4, 0 days of ageing, -70 to 25 C",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "D = 0 means fully incompressible: use hybrid elements in Abaqus/Standard. Abaqus/Explicit then uses a bulk to shear modulus ratio of 20 (Poisson ratio 0.475) and prints a warning."
+ ]
+}

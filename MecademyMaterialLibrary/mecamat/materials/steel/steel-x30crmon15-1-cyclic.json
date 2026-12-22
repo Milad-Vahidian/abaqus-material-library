@@ -1,0 +1,60 @@
+{
+ "id": "steel-x30crmon15-1-cyclic",
+ "name": "Stainless steel X30CrMoN15-1 (Chaboche)",
+ "abaqus_name": "Stainless_steel_X30CrMoN15_1",
+ "category": "Steel",
+ "model": "Combined hardening (Chaboche) for cyclic loading",
+ "tags": [
+  "cyclic",
+  "fatigue",
+  "kinematic hardening",
+  "chaboche",
+  "martensitic",
+  "bearing steel",
+  "softening"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     206000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_combined_2",
+   "table": [
+    [
+     754200000.0,
+     130764000000.0,
+     478.0,
+     21892000000.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "type": "cyclic_hardening",
+   "table": [
+    [
+     754200000.0,
+     -199900000.0,
+     10.4
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Sajjad HM, Hanke S, Güler S et al. Modelling Cyclic Behaviour of Martensitic Steel with J2 Plasticity and Crystal Plasticity. Materials 2019, 12, 1767",
+  "doi": "10.3390/ma12111767",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "Q-infinity is negative: this steel softens under cyclic loading.",
+  "The second backstress has gamma = 0, so its hardening is linear and never saturates. Stay inside the strain range of the source.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses."
+ ]
+}

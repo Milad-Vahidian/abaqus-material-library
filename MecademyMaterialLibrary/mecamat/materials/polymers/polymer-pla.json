@@ -1,0 +1,44 @@
+{
+ "id": "polymer-pla",
+ "name": "PLA (elastic, perfectly plastic)",
+ "abaqus_name": "PLA",
+ "category": "Polymers",
+ "model": "Isotropic elastic, perfectly plastic",
+ "tags": [
+  "polylactic acid",
+  "3D printing",
+  "FDM",
+  "plastic"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     3466000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_isotropic",
+   "table": [
+    [
+     60000000.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Mian SH, Umer U, Moiduddin K et al. Finite Element Analysis of Upper Limb Splint Designs and Materials for 3D Printing. Polymers 2023, 15, 2993",
+  "doi": "10.3390/polym15142993",
+  "where": "Table 2",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives only the yield strength, so there is no strain hardening.",
+  "Printed parts are weaker across the layers. Test your own print settings.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses."
+ ]
+}

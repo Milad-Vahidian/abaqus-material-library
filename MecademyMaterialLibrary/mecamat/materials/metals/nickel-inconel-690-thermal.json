@@ -1,0 +1,280 @@
+{
+ "id": "nickel-inconel-690-thermal",
+ "name": "Inconel 690 (25 to 900 C)",
+ "abaqus_name": "Inconel_690",
+ "category": "Other metals",
+ "model": "Temperature-dependent elastic, perfectly plastic, thermal",
+ "tags": [
+  "nickel alloy",
+  "welding",
+  "additive manufacturing",
+  "thermal",
+  "temperature"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     208270000000.0,
+     0.31,
+     298.15
+    ],
+    [
+     203450000000.0,
+     0.31,
+     373.15
+    ],
+    [
+     196800000000.0,
+     0.32,
+     473.15
+    ],
+    [
+     189920000000.0,
+     0.32,
+     573.15
+    ],
+    [
+     182790000000.0,
+     0.32,
+     673.15
+    ],
+    [
+     175430000000.0,
+     0.32,
+     773.15
+    ],
+    [
+     167820000000.0,
+     0.33,
+     873.15
+    ],
+    [
+     159970000000.0,
+     0.33,
+     973.15
+    ],
+    [
+     151880000000.0,
+     0.33,
+     1073.15
+    ],
+    [
+     143510000000.0,
+     0.34,
+     1173.15
+    ]
+   ],
+   "temperature_dependent": true
+  },
+  {
+   "type": "plastic_isotropic",
+   "table": [
+    [
+     387130000.0,
+     0.0,
+     298.15
+    ],
+    [
+     335960000.0,
+     0.0,
+     373.15
+    ],
+    [
+     301580000.0,
+     0.0,
+     473.15
+    ],
+    [
+     282670000.0,
+     0.0,
+     573.15
+    ],
+    [
+     270810000.0,
+     0.0,
+     673.15
+    ],
+    [
+     262700000.0,
+     0.0,
+     773.15
+    ],
+    [
+     256810000.0,
+     0.0,
+     873.15
+    ],
+    [
+     252360000.0,
+     0.0,
+     973.15
+    ],
+    [
+     248870000.0,
+     0.0,
+     1073.15
+    ],
+    [
+     194310000.0,
+     0.0,
+     1173.15
+    ]
+   ],
+   "temperature_dependent": true
+  },
+  {
+   "type": "conductivity",
+   "table": [
+    [
+     11.92,
+     298.15
+    ],
+    [
+     13.1,
+     373.15
+    ],
+    [
+     14.67,
+     473.15
+    ],
+    [
+     16.23,
+     573.15
+    ],
+    [
+     17.78,
+     673.15
+    ],
+    [
+     19.34,
+     773.15
+    ],
+    [
+     20.88,
+     873.15
+    ],
+    [
+     22.43,
+     973.15
+    ],
+    [
+     23.98,
+     1073.15
+    ],
+    [
+     25.52,
+     1173.15
+    ]
+   ],
+   "temperature_dependent": true
+  },
+  {
+   "type": "specific_heat",
+   "table": [
+    [
+     430.0,
+     298.15
+    ],
+    [
+     450.0,
+     373.15
+    ],
+    [
+     470.0,
+     473.15
+    ],
+    [
+     490.0,
+     573.15
+    ],
+    [
+     500.0,
+     673.15
+    ],
+    [
+     520.0,
+     773.15
+    ],
+    [
+     540.0,
+     873.15
+    ],
+    [
+     560.0,
+     973.15
+    ],
+    [
+     580.0,
+     1073.15
+    ],
+    [
+     610.0,
+     1173.15
+    ]
+   ],
+   "temperature_dependent": true
+  },
+  {
+   "type": "expansion",
+   "table": [
+    [
+     1.25e-05,
+     298.15
+    ],
+    [
+     1.288e-05,
+     373.15
+    ],
+    [
+     1.338e-05,
+     473.15
+    ],
+    [
+     1.388e-05,
+     573.15
+    ],
+    [
+     1.438e-05,
+     673.15
+    ],
+    [
+     1.489e-05,
+     773.15
+    ],
+    [
+     1.539e-05,
+     873.15
+    ],
+    [
+     1.59e-05,
+     973.15
+    ],
+    [
+     1.641e-05,
+     1073.15
+    ],
+    [
+     1.694e-05,
+     1173.15
+    ]
+   ],
+   "temperature_dependent": true,
+   "zero": 298.15
+  }
+ ],
+ "source": {
+  "citation": "Liu C, Zhan Y, Zhao H et al. The Effect of Process Parameters on the Temperature and Stress Fields in Directed Energy Deposition Inconel 690 Alloy. Materials 2024, 17, 1338",
+  "doi": "10.3390/ma17061338",
+  "where": "Table 1",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source prints the specific heat unit as J/(kg C), but the values (0.43 to 0.61) are kJ/(kg C). They are stored multiplied by 1000.",
+  "The source gives only the yield strength, so there is no strain hardening.",
+  "The reference temperature of the expansion is assumed to be 25 C.",
+  "Set the initial temperature with a predefined field.",
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses."
+ ]
+}

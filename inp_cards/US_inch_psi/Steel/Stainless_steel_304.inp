@@ -1,0 +1,31 @@
+** Stainless steel 304 (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: US-inch (in, lbf*s^2/in, s, lbf, psi), temperature in Celsius
+** Source: Karantza KD, Papaefthymiou SA, Vaxevanidis NM et al. Numerical Investigation of the
+**   Damage Effect on the Evolution of Adiabatic Shear Banding and Its Transition to Fracture during
+**   High-Speed Blanking of 304 Stainless Steel Sheets. Materials 2024, 17, 1471
+** DOI: https://doi.org/10.3390/ma17071471
+** Values from: Table 2
+** Source license: CC BY 4.0
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Stainless_steel_304
+*Density
+ 0.0007392231
+*Elastic
+ 2.900755e+07, 0.3
+*Plastic, hardening=JOHNSON COOK
+ 44961.7, 145037.7, 0.65, 1., 1399.85, 19.85
+*Rate Dependent, type=JOHNSON COOK
+ 0.0515, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.53, 0.5, 6.8, -0.015, 0.002, 1399.85, 19.85, 1.
+*Specific Heat
+ 682001.4
+*Expansion
+ 1.72e-05
+*Inelastic Heat Fraction
+ 0.9

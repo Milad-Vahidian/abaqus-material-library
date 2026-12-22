@@ -1,0 +1,17 @@
+** HPLA, 3D printed (orthotropic elastic)
+** Model: Orthotropic elastic (engineering constants)
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Stanciu MD, Draghicescu Teodorescu H, Tesula I et al. Experimental and Numerical
+**   Investigation of Mechanical Properties of Hyper Polylactic Acid (HPLA). Polymers 2026, 18, 624
+** DOI: https://doi.org/10.3390/polym18050624
+** Values from: Table 4
+** Source license: CC BY 4.0
+** Note: The source gives nu31 = 0.258. Abaqus needs nu13 = nu31 x E1/E3 = 0.2944.
+** Note: Assign a material orientation. Without it the directions 1, 2 and 3 have no meaning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=HPLA_3D_printed
+*Density
+ 1240.
+*Elastic, type=ENGINEERING CONSTANTS
+ 3.275e+09, 2.87e+09, 2.87e+09, 0.428, 0.2944, 0.435, 1e+09, 1e+09,
+ 1.146e+09

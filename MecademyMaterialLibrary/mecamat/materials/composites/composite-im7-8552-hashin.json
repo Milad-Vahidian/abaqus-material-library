@@ -1,0 +1,62 @@
+{
+ "id": "composite-im7-8552-hashin",
+ "name": "Carbon/epoxy IM7/8552 UD ply (Hashin)",
+ "abaqus_name": "Carbon_epoxy_IM7_8552_UD_ply",
+ "category": "Composites",
+ "model": "Orthotropic lamina with Hashin damage",
+ "tags": [
+  "CFRP",
+  "carbon fiber",
+  "laminate",
+  "aerospace"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_lamina",
+   "table": [
+    [
+     171420000000.0,
+     9080000000.0,
+     0.32,
+     5290000000.0,
+     5290000000.0,
+     3789500000.0
+    ]
+   ]
+  },
+  {
+   "type": "damage_hashin",
+   "table": [
+    [
+     2323500000.0,
+     1200100000.0,
+     62300000.0,
+     199800000.0,
+     92300000.0,
+     92300000.0
+    ]
+   ]
+  },
+  {
+   "type": "evolution_hashin_energy",
+   "table": [
+    [
+     81500.0,
+     106300.0,
+     277.4,
+     1310.0
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Zhang Y, Van Paepegem W, De Corte W et al. An Enhanced Progressive Damage Model for Laminated Fiber-Reinforced Composites Using the 3D Hashin Failure Criterion: A Multi-Level Analysis and Validation. Materials 2024, 17, 5176",
+  "doi": "10.3390/ma17215176",
+  "where": "Table 4",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses.",
+  "Hashin damage needs plane stress elements (shell, continuum shell, membrane) and a material orientation. Direction 1 is the fiber."
+ ]
+}

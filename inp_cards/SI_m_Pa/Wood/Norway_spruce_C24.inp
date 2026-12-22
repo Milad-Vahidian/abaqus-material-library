@@ -1,0 +1,20 @@
+** Norway spruce C24 (orthotropic elastic)
+** Model: Orthotropic elastic (engineering constants)
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Sliwa-Wieczorek K, La Scala A, Derkowski W et al. Longitudinal Shear in Timber-Concrete
+**   Composites with Flexible Adhesive Connections-Experimental and Numerical Investigations.
+**   Materials 2024, 17, 6055
+** DOI: https://doi.org/10.3390/ma17246055
+** Values from: Table 1; density from the text
+** Source license: CC BY 4.0
+** Note: Directions: 1 = longitudinal (grain), 2 = radial, 3 = tangential.
+** Note: The Poisson ratios are stored as printed. They are low for the grain direction, and some
+**   authors use the opposite index order, so check them if the lateral strain matters.
+** Note: Assign a material orientation. Without it the directions 1, 2 and 3 have no meaning.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Norway_spruce_C24
+*Density
+ 420.
+*Elastic, type=ENGINEERING CONSTANTS
+ 1.1e+10, 7e+08, 4e+08, 0.05, 0.04, 0.3, 6.9e+08, 6e+08,
+ 7e+07

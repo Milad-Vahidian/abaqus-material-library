@@ -1,0 +1,28 @@
+** Stainless steel 316L (Johnson-Cook)
+** Model: Johnson-Cook plasticity and damage
+** Units: SI (m, kg, s, N, Pa), temperature in Celsius
+** Source: Borner R, Steinert P, Bandaru NK et al. Finite Element Analysis of Plastic Deformation in
+**   Ultrasonic Vibration Superimposed Face Milling of Steel X46Cr13. Micromachines 2024, 15, 730
+** DOI: https://doi.org/10.3390/mi15060730
+** Values from: Table 3 (Johnson-Cook data); density, modulus and specific heat from Elkaseer A et
+**   al. Materials 2019, 12, 2522, doi 10.3390/ma12162522 (CC BY 4.0)
+** Source license: CC BY 4.0
+** Note: The sources give no Poisson ratio. 0.3 is assumed.
+** Note: d3 is stored for the Abaqus formula, which uses exp(-d3 x triaxiality). Papers often print
+**   it with the opposite sign.
+** Note: Johnson-Cook damage works in Abaqus/Explicit. Only damage initiation is included: add
+**   Damage Evolution, because its value depends on your element size.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Stainless_steel_316L
+*Density
+ 8000.
+*Elastic
+ 1.93e+11, 0.3
+*Plastic, hardening=JOHNSON COOK
+ 4.9e+08, 6e+08, 0.21, 0.6, 1454., 27.
+*Rate Dependent, type=JOHNSON COOK
+ 0.015, 1.
+*Damage Initiation, criterion=JOHNSON COOK
+ 0.05, 3.44, 2.12, 0.002, 0.61, 1454., 27., 1.
+*Specific Heat
+ 500.

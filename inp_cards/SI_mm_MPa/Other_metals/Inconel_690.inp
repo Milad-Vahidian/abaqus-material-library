@@ -1,0 +1,71 @@
+** Inconel 690 (25 to 900 C)
+** Model: Temperature-dependent elastic, perfectly plastic, thermal
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Liu C, Zhan Y, Zhao H et al. The Effect of Process Parameters on the Temperature and
+**   Stress Fields in Directed Energy Deposition Inconel 690 Alloy. Materials 2024, 17, 1338
+** DOI: https://doi.org/10.3390/ma17061338
+** Values from: Table 1
+** Source license: CC BY 4.0
+** Note: The source prints the specific heat unit as J/(kg C), but the values (0.43 to 0.61) are
+**   kJ/(kg C). They are stored multiplied by 1000.
+** Note: The source gives only the yield strength, so there is no strain hardening.
+** Note: The reference temperature of the expansion is assumed to be 25 C.
+** Note: Set the initial temperature with a predefined field.
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Inconel_690
+*Elastic
+ 208270., 0.31, 25.
+ 203450., 0.31, 100.
+ 196800., 0.32, 200.
+ 189920., 0.32, 300.
+ 182790., 0.32, 400.
+ 175430., 0.32, 500.
+ 167820., 0.33, 600.
+ 159970., 0.33, 700.
+ 151880., 0.33, 800.
+ 143510., 0.34, 900.
+*Plastic
+ 387.13, 0., 25.
+ 335.96, 0., 100.
+ 301.58, 0., 200.
+ 282.67, 0., 300.
+ 270.81, 0., 400.
+ 262.7, 0., 500.
+ 256.81, 0., 600.
+ 252.36, 0., 700.
+ 248.87, 0., 800.
+ 194.31, 0., 900.
+*Conductivity
+ 11.92, 25.
+ 13.1, 100.
+ 14.67, 200.
+ 16.23, 300.
+ 17.78, 400.
+ 19.34, 500.
+ 20.88, 600.
+ 22.43, 700.
+ 23.98, 800.
+ 25.52, 900.
+*Specific Heat
+ 4.3e+08, 25.
+ 4.5e+08, 100.
+ 4.7e+08, 200.
+ 4.9e+08, 300.
+ 5e+08, 400.
+ 5.2e+08, 500.
+ 5.4e+08, 600.
+ 5.6e+08, 700.
+ 5.8e+08, 800.
+ 6.1e+08, 900.
+*Expansion, zero=25.
+ 1.25e-05, 25.
+ 1.288e-05, 100.
+ 1.338e-05, 200.
+ 1.388e-05, 300.
+ 1.438e-05, 400.
+ 1.489e-05, 500.
+ 1.539e-05, 600.
+ 1.59e-05, 700.
+ 1.641e-05, 800.
+ 1.694e-05, 900.

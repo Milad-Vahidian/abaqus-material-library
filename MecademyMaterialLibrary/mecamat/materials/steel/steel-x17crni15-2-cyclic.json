@@ -1,0 +1,58 @@
+{
+ "id": "steel-x17crni15-2-cyclic",
+ "name": "Stainless steel X17CrNi15-2 (Chaboche)",
+ "abaqus_name": "Stainless_steel_X17CrNi15_2",
+ "category": "Steel",
+ "model": "Combined hardening (Chaboche) for cyclic loading",
+ "tags": [
+  "cyclic",
+  "fatigue",
+  "kinematic hardening",
+  "chaboche",
+  "martensitic"
+ ],
+ "behaviors": [
+  {
+   "type": "elastic_isotropic",
+   "table": [
+    [
+     190000000000.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "plastic_combined_3",
+   "table": [
+    [
+     707350000.0,
+     349202000000.0,
+     9171.0,
+     42849000000.0,
+     597.0,
+     2985000000.0,
+     3.5
+    ]
+   ]
+  },
+  {
+   "type": "cyclic_hardening",
+   "table": [
+    [
+     707350000.0,
+     45000000.0,
+     13.2
+    ]
+   ]
+  }
+ ],
+ "source": {
+  "citation": "Li R, Li W, Wei W et al. Fatigue Life Assessment of High-Strength Stainless Steels via Small Punch Testing. Materials 2026, 19, 2365",
+  "doi": "10.3390/ma19112365",
+  "where": "Table 3",
+  "license": "CC BY 4.0"
+ },
+ "notes": [
+  "The source gives no density. Add it for dynamic, thermal or gravity analyses."
+ ]
+}

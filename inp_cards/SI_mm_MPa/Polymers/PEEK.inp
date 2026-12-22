@@ -1,0 +1,25 @@
+** PEEK (Johnson-Cook)
+** Model: Johnson-Cook plasticity
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Heydari Astaraee A, Colombo C, Bagherifard S. Insights on metallic particle bonding to
+**   thermoplastic polymeric substrates during cold spray. Scientific Reports 2022, 12, 18123
+** DOI: https://doi.org/10.1038/s41598-022-22200-5
+** Values from: Table 2, column PEEK (original), strain rate below 100 1/s
+** Source license: CC BY 4.0
+** Note: Valid for strain rates below 100 1/s. For faster loading the source uses C = 0.0834 with a
+**   reference rate of 1 1/s.
+** Note: The specific heat depends on temperature in the source text and is not included.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=PEEK
+*Density
+ 1.3e-09
+*Elastic
+ 3500., 0.4
+*Plastic, hardening=JOHNSON COOK
+ 132., 10., 1.2, 0.634, 341., 23.
+*Rate Dependent, type=JOHNSON COOK
+ 0.029, 0.001
+*Conductivity
+ 0.25
+*Inelastic Heat Fraction
+ 0.9

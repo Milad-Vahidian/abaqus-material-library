@@ -1,0 +1,17 @@
+** Stainless steel 15-5PH (Chaboche)
+** Model: Combined hardening (Chaboche) for cyclic loading
+** Units: SI-mm (mm, tonne, s, N, MPa), temperature in Celsius
+** Source: Li R, Li W, Wei W et al. Fatigue Life Assessment of High-Strength Stainless Steels via
+**   Small Punch Testing. Materials 2026, 19, 2365
+** DOI: https://doi.org/10.3390/ma19112365
+** Values from: Table 3
+** Source license: CC BY 4.0
+** Note: The source gives no density. Add it for dynamic, thermal or gravity analyses.
+** Mecademy Material Library, https://mecademy.org
+*Material, name=Stainless_steel_15_5PH
+*Elastic
+ 197000., 0.3
+*Plastic, hardening=COMBINED, data type=PARAMETERS, number backstresses=3
+ 1067.6, 350000., 9000., 42849., 597., 2985., 3.5
+*Cyclic Hardening, parameters
+ 1067.6, 45., 13.2
